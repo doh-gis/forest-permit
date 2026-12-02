@@ -68,6 +68,10 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
 .dg{gap:6px}.dc{width:118px;padding:6px 4px}.dc svg{width:82px;height:82px;margin-bottom:4px}.dc .lb{font-size:12px}.dc .ds{font-size:10.5px}
 .row{grid-template-columns:130px 1fr 40px;margin:5px 0}
 .tw{overflow:auto}
+.dg{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:4px}
+.dc{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:5px 10px}
+.dc svg{width:62px;height:62px;margin:0;flex:none}
+.dc .tx{min-width:0}
 .tb{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex:none}
 .tb h2{margin:0}
 
@@ -81,7 +85,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
 </style></head><body>
 <header><div><h1>สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้</h1>
 <p>สรุปการส่งคำขอรายสำนักทางหลวง (สทล.) และแขวงทางหลวง แยกตามประเภทพื้นที่ป่า</p></div>
-<div class="bar"><select id="fr"></select><select id="ft"></select>
+<div class="bar">
 <label class="sr" title="ค้นหาแขวงทางหลวง"><span>🔍</span><input type="search" id="q" placeholder="ค้นหาแขวงทางหลวง..."></label>
 <button class="btn" id="rs">ล้างตัวกรอง</button>
 <button class="btn" id="tg">🌙 โหมดมืด</button>
@@ -89,8 +93,8 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
 <main>
 <div class="kpis" id="kp"></div>
 <div class="grid">
-<div class="card"><h2>แยกตามประเภทป่า <small style="color:var(--mu);font-weight:400">(คลิกชื่อ=กรอง · คลิกวงโดนัท=ดูรายละเอียด)</small></h2><div class="lg"><span style="--c:var(--ok)">ส่งครบ</span><span style="--c:var(--pt)">บางส่วน</span><span style="--c:var(--no)">ไม่ได้ส่ง</span></div><div id="ty" class="sc"></div></div>
-<div class="card"><h2>รายสำนักทางหลวง <small style="color:var(--mu);font-weight:400">(คลิกชื่อ=กรอง · ▸=ขยาย · คลิกแท่ง=รายละเอียด)</small></h2><div id="rg" class="sc"></div></div>
+<div class="card"><h2>แยกตามประเภทป่า <small style="color:var(--mu);font-weight:400">(คลิกชื่อ=กรอง · คลิกวงโดนัท=ดูรายละเอียด)</small></h2><div class="lg"><span style="--c:var(--ok)">ส่งครบ</span><span style="--c:var(--no)">ไม่ได้ส่ง</span><span style="--c:var(--pt)">บางส่วน</span></div><div id="ty" class="sc"></div></div>
+<div class="card"><h2>รายสำนักทางหลวง <small style="color:var(--mu);font-weight:400">(คลิกชื่อ=กรองรายแขวง · คลิกแท่ง=รายละเอียด)</small></h2><div id="rg" class="sc"></div></div>
 <div class="card"><div class="tb"><h2>รายแขวงทางหลวง <span id="cn" style="color:var(--mu);font-weight:400"></span></h2></div>
 <div class="tw sc"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div></div>
 </div>
@@ -101,26 +105,23 @@ const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.1
 const $=s=>document.getElementById(s),S={r:'',t:'',q:'',k:'d',asc:1,o:new Set()};
 const sum=(r)=>{let a=[0,0,0];r.v.forEach((x,i)=>{if(S.t===''||+S.t===i)for(let j=0;j<3;j++)a[j]+=x[j]});return a};
 const tot=a=>a[0]+a[1]+a[2],pc=a=>tot(a)?Math.round(a[0]*100/tot(a)):0;
-const sb=(a,sc)=>{const t=tot(a)||1;return `<div class="sb" data-sc="${sc}"><i class="a" data-s="0" style="width:${a[0]*100/t}%"></i><i class="p" data-s="2" style="width:${a[2]*100/t}%"></i><i class="b" data-s="1" style="width:${a[1]*100/t}%"></i></div>`};
+const sb=(a,sc)=>{const t=tot(a)||1;return `<div class="sb" data-sc="${sc}"><i class="a" data-s="0" style="width:${a[0]*100/t}%"></i><i class="b" data-s="1" style="width:${a[1]*100/t}%"></i><i class="p" data-s="2" style="width:${a[2]*100/t}%"></i></div>`};
 const n=x=>x?x.toLocaleString('th-TH'):'<span class="z">-</span>';
 function init(){
- $('fr').innerHTML='<option value="">ทุก สทล.</option>'+[...new Set(D.map(r=>r.r))].map(r=>`<option>${r}</option>`).join('');
- $('ft').innerHTML='<option value="">ทุกประเภทป่า</option>'+T.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');
  render()}
 function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
- $('fr').value=S.r;$('ft').value=S.t;
  const rows=D.filter(r=>!S.r||r.r===S.r);
  const A=[0,0,0];rows.forEach(r=>sum(r).forEach((x,j)=>A[j]+=x));const t=tot(A);
  const kp=[['รายการทั้งหมด',t,'ตอนควบคุม × ประเภทป่า','var(--ac)'],['ส่งคำขอครบ',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ส่งคำขอบางส่วน',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)'],['ไม่ได้ส่งคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)']];
  $('kp').innerHTML=kp.map((k,i)=>`<div class="card k" style="--c:${k[3]};animation-delay:${i*.09}s"><div class="l">${k[0]}</div><div class="n" data-v="${k[1]}">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div></div>`).join('');cu();
  const dn=a=>{const T0=tot(a);if(!T0)return '<circle cx="50" cy="50" r="38" fill="none" stroke="var(--bd)" stroke-width="16"/>';let o=0;
-  return [[0,'var(--ok)'],[2,'var(--pt)'],[1,'var(--no)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
+  return [[0,'var(--ok)'],[1,'var(--no)'],[2,'var(--pt)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
    const s=`<circle data-s="${j}" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
  $('ty').innerHTML='<div class="dg">'+T.map((x,i)=>{const a=[0,0,0];rows.forEach(r=>r.v[i].forEach((y,j)=>a[j]+=y));const q=tot(a);
-  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a)}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} รายการ</small></div><div class="ds">ครบ ${a[0]} · บางส่วน ${a[2]} · ไม่ส่ง ${a[1]}</div></div>`}).join('')+'</div>';
+  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a)}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="tx"><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} รายการ</small></div><div class="ds">ครบ ${a[0]} · ไม่ส่ง ${a[1]} · บางส่วน ${a[2]}</div></div></div>`}).join('')+'</div>';
  const rg=[...new Set(D.map(r=>r.r))];
  $('rg').innerHTML=rg.map(g=>{const L=D.filter(r=>r.r===g),a=[0,0,0];L.forEach(r=>sum(r).forEach((y,j)=>a[j]+=y));const op=S.o.has(g);
-  return `<div class="row c ${S.r===g?'sel':''}" data-r="${g}"><div class="lb"><span class="cv" data-o="${g}">${op?'▾':'▸'}</span>${g}<small>${L.length} แขวง · ${tot(a)} รายการ</small></div>${sb(a,"r:"+g)}<div class="pc">${pc(a)}%</div></div>`+(op?L.map(r=>({d:r.d,a:sum(r)})).filter(x=>tot(x.a)).map(x=>`<div class="row sub"><div class="lb"><a class="lk" data-det="${x.d}">${x.d}</a></div>${sb(x.a,"d:"+g+"|"+x.d)}<div class="pc">${pc(x.a)}%</div></div>`).join(''):'')}).join('');
+  return `<div class="row c ${S.r===g?'sel':''}" data-r="${g}"><div class="lb">${g}<small>${L.length} แขวง · ${tot(a)} รายการ</small></div>${sb(a,"r:"+g)}<div class="pc">${pc(a)}%</div></div>`}).join('');
  const H=[['r','สทล.'],['d','แขวง'],['a','ส่งครบ'],['b','ไม่ได้ส่ง'],['c','บางส่วน'],['t','รวม'],['p','% ครบ']];
  $('th').innerHTML=H.map(h=>`<th data-k="${h[0]}">${h[1]}${S.k===h[0]?(S.asc>0?' ▲':' ▼'):''}</th>`).join('');
  let L=rows.filter(r=>!S.q||r.d.includes(S.q)).map(r=>{const a=sum(r);return{r:r.r,d:r.d,a:a[0],b:a[1],c:a[2],t:tot(a),p:pc(a),A:a}});
@@ -137,7 +138,6 @@ document.addEventListener('click',e=>{
  if(r){const g=r.dataset.r;S.r=S.r===g?'':g;S.r?S.o.add(g):S.o.delete(g);render()}
  else if(t){S.t=S.t===t.dataset.t?'':t.dataset.t;render()}
  else if(h){const k=h.dataset.k;S.asc=S.k===k?-S.asc:1;S.k=k;AN=false;render()}});
-$('fr').onchange=e=>{S.r=e.target.value;render()};$('ft').onchange=e=>{S.t=e.target.value;render()};
 $('q').oninput=e=>{S.q=e.target.value.trim();AN=false;render()};
 $('rs').onclick=()=>{S.r=S.t=S.q='';S.o.clear();$('q').value='';render()};
 function setTheme(m){document.documentElement.dataset.theme=m;$('tg').textContent=m==='dark'?'☀️ โหมดสว่าง':'🌙 โหมดมืด'}

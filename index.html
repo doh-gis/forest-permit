@@ -4,14 +4,14 @@
 <title>Dashboard สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6f5;--card:#fff;--tx:#1b2a25;--mu:#6b7b75;--bd:#e1e7e4;--ok:#2e9e6b;--no:#d9534f;--pt:#f0a830;--ac:#14614a;--hd:#14614a}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1714;--card:#18231f;--tx:#e6efeb;--mu:#8fa39b;--bd:#2a3a34;--ok:#3fbf86;--no:#ef6f6a;--pt:#f4b94a;--ac:#5fd0a3;--hd:#0c2a21}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:'Sarabun',system-ui,sans-serif;font-size:14px}
-header{background:var(--hd);color:#fff;padding:18px 24px}
+:root{--bg:#f7f5ff;--card:#fff;--tx:#2b2b45;--mu:#7a7a99;--bd:#ebe8f7;--ok:#7be0b8;--no:#ff9bb0;--pt:#ffd77a;--ac:#7a6ff0;--h1:#d4c8ff;--h2:#b5e1ff;--h3:#bff5de;--htx:#2b2b45;--g1:#ece6ff;--g2:#dcf7ec}
+@media(prefers-color-scheme:dark){:root{--bg:#16152a;--card:#1f1e3a;--tx:#ecebff;--mu:#a3a2c6;--bd:#33325a;--ok:#6fdcb0;--no:#ff8aa3;--pt:#ffd36e;--ac:#b3a9ff;--h1:#4a3f9a;--h2:#2f5f9a;--h3:#2f7f69;--htx:#fff;--g1:#241f4a;--g2:#17314a}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 480px at 8% -8%,var(--g1),transparent 60%),radial-gradient(900px 480px at 100% 0,var(--g2),transparent 55%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:'Sarabun',system-ui,sans-serif;font-size:14px}
+header{background:linear-gradient(120deg,var(--h1),var(--h2),var(--h3),var(--h1));background-size:300% 300%;animation:gm 16s ease infinite;color:var(--htx);padding:20px 24px}
 header h1{margin:0;font-size:20px;font-weight:700}header p{margin:2px 0 0;opacity:.75;font-size:13px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 select,input[type=search],.btn{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
-.btn{cursor:pointer;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn{cursor:pointer;background:rgba(255,255,255,.35);color:var(--htx);border-color:rgba(255,255,255,.7)}
 main{max-width:1280px;margin:0 auto;padding:18px 24px 40px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
@@ -29,13 +29,21 @@ h2{margin:0 0 12px;font-size:15px;font-weight:600}
 .mb{background:var(--card);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:18px 20px;border:1px solid var(--bd)}
 .mb h3{margin:0 0 2px;font-size:17px}.mb .sub{color:var(--mu);font-size:13px;margin-bottom:10px}.mb .x{float:right;cursor:pointer;font-size:22px;line-height:1;color:var(--mu);border:0;background:none}
 .mb td:first-child,.mb th:first-child{text-align:left}.mb th{cursor:default;position:static}.mb td:nth-child(n){width:auto}.mb .h{background:rgba(127,127,127,.14);font-weight:700}.mb tfoot td{font-weight:700;border-top:2px solid var(--bd)}
-.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.dc{text-align:center;padding:10px 6px;border-radius:10px;border:1px solid transparent}.dc.sel{border-color:var(--ac);background:rgba(127,127,127,.08)}
+.dg{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.dc{width:176px}.card:has(#ty) h2{text-align:center}.lg{justify-content:center}.dc{text-align:center;padding:10px 6px;border-radius:10px;border:1px solid transparent}.dc.sel{border-color:var(--ac);background:rgba(127,127,127,.08)}
 .dc svg{width:118px;height:118px;display:block;margin:0 auto 6px;color:var(--tx)}.dc svg circle[data-s]{cursor:pointer}.dc svg circle[data-s]:hover{opacity:.75}
 .dc .lb{cursor:pointer;font-weight:600}.dc .ds{font-size:11px;color:var(--mu);margin-top:3px}
 .cv{display:inline-block;width:16px;color:var(--ac);cursor:pointer}.row.sub{padding-left:22px;margin:3px 0}.row.sub .lb{font-size:12px;color:var(--mu)}
 .mb.wide{max-width:1180px}.mb h4{margin:16px 0 6px;font-size:14px}.mb h4 small{color:var(--mu);font-weight:400}.tb2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.dt{font-size:12.5px}.dt td,.dt th{text-align:left!important;white-space:nowrap}.dt td small{color:var(--mu)}.dt td:nth-child(-n+2){white-space:normal;min-width:150px}
-.bd{padding:2px 9px;border-radius:10px;font-size:11.5px;color:#fff}.bd.p{color:#222}.bd.z{background:var(--bd);color:var(--mu)}.lk{color:var(--ac);cursor:pointer;text-decoration:underline dotted}
+.dt{font-size:12.5px;table-layout:fixed;width:100%;min-width:1000px}.dt td,.dt th{text-align:left!important;white-space:normal;overflow-wrap:anywhere}.dt td small{color:var(--mu)}.dt th:nth-child(1){width:17%}.dt th:nth-child(2){width:15%}.dt th:nth-child(3){width:11%}.dt th:nth-child(4),.dt th:nth-child(5){width:12%}.dt th:nth-child(6){width:7%}.dt th:nth-child(7){width:13%}.dt th:nth-child(8){width:6%}.dt th:nth-child(9){width:9%}
+.bd{padding:2px 9px;border-radius:10px;font-size:11.5px;color:#2b2b45}.bd.z{background:var(--bd);color:var(--mu)}.lk{color:var(--ac);cursor:pointer;text-decoration:underline dotted}
+.card{border-radius:16px;box-shadow:0 6px 24px rgba(122,111,240,.10);transition:transform .25s,box-shadow .25s}.k:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(122,111,240,.18)}
+.k{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 70%);border-top:0;border-left:5px solid var(--c)}
+.dc{transition:transform .25s}.dc:hover{transform:translateY(-5px)}.dc svg circle[data-s]{transition:stroke-width .2s}.dc svg circle[data-s]:hover{stroke-width:19;opacity:1}
+.sb{border-radius:8px;height:18px}.row.c:hover .sb{filter:saturate(1.2)}
+@keyframes gm{50%{background-position:100% 50%}}@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes dr{from{stroke-dasharray:0 100}}@keyframes wipe{from{clip-path:inset(0 100% 0 0 round 8px)}to{clip-path:inset(0 0 0 0 round 8px)}}@keyframes fi{from{opacity:0;transform:translateY(5px)}}@keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}}
+.an .card{animation:up .6s cubic-bezier(.2,.8,.2,1) both}.an .dc svg circle[data-s]{animation:dr 1.1s cubic-bezier(.2,.8,.2,1) both}.an .sb{animation:wipe 1s cubic-bezier(.2,.8,.2,1) both}.an tbody tr{animation:fi .4s both}
+.md.on .mb{animation:pop .25s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pc{font-size:12px;text-align:right;color:var(--mu)}
 .lg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-bottom:6px}.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
 .tw{overflow:auto;max-height:560px}
@@ -52,7 +60,7 @@ td:nth-child(7){width:170px}
 <p>สรุปการส่งคำขอรายสำนักทางหลวง (สทล.) และแขวงทางหลวง แยกตามประเภทพื้นที่ป่า</p>
 <div class="bar"><select id="fr"></select><select id="ft"></select>
 <button class="btn" id="rs">ล้างตัวกรอง</button>
-<label class="btn">โหลด CSV ใหม่<input type="file" id="fi" accept=".csv" hidden></label><span id="src" style="font-size:12px;opacity:.75"></span></div></header>
+<span id="src" style="font-size:12px;opacity:.75"></span></div></header>
 <main>
 <div class="kpis" id="kp"></div>
 <div class="grid">
@@ -64,7 +72,7 @@ td:nth-child(7){width:170px}
 </main>
 <div class="md" id="md"><div class="mb" id="mb"></div></div>
 <script>
-const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.17/1'],['ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ทช.84/1'],['ป่าชายเลน','ทช.84/1'],['ป่าไม้ตามมาตรา 4(1)','ป.84-1'],['ป่าไม้ถาวร','ป.84-1']],DO=["ขท.เชียงใหม่ที่ 1", "ขท.เชียงใหม่ที่ 2", "ขท.เชียงใหม่ที่ 3", "ขท.แม่ฮ่องสอน", "ขท.ลำปางที่ 1", "ขท.ลำปางที่ 2", "ขท.ลำพูน", "ขท.เชียงรายที่ 1", "ขท.เชียงรายที่ 2", "ขท.น่านที่ 1", "ขท.น่านที่ 2", "ขท.พะเยา", "ขท.แพร่", "ขท.นครพนม", "ขท.บึงกาฬ", "ขท.มุกดาหาร", "ขท.สกลนครที่ 1", "ขท.สกลนครที่ 2 (สว่างแดนดิน)", "ขท.หนองคาย", "ขท.กำแพงเพชร", "ขท.ตากที่ 1", "ขท.ตากที่ 2 (แม่สอด)", "ขท.สุโขทัย", "ขท.พิจิตร", "ขท.พิษณุโลกที่ 1", "ขท.พิษณุโลกที่ 2 (วังทอง)", "ขท.อุตรดิตถ์ที่ 1", "ขท.อุตรดิตถ์ที่ 2", "ขท.เพชรบูรณ์ที่ 1", "ขท.เพชรบูรณ์ที่ 2 (บึงสามพัน)", "ขท.เลยที่ 1", "ขท.เลยที่ 2 (ด่านซ้าย)", "ขท.หนองบัวลำภู", "ขท.ขอนแก่นที่ 1", "ขท.ขอนแก่นที่ 2 (ชุมแพ)", "ขท.ขอนแก่นที่ 3 (บ้านไผ่)", "ขท.ชัยภูมิ", "ขท.อุดรธานีที่ 1", "ขท.อุดรธานีที่ 2 (หนองหาน)", "ขท.กาฬสินธุ์", "ขท.มหาสารคาม", "ขท.ยโสธร", "ขท.ร้อยเอ็ด", "ขท.ศรีสะเกษที่ 1", "ขท.ศรีสะเกษที่ 2", "ขท.สุรินทร์", "ขท.อำนาจเจริญ", "ขท.อุบลราชธานีที่ 1", "ขท.อุบลราชธานีที่ 2", "ขท.นครราชสีมาที่ 1", "ขท.นครราชสีมาที่ 2", "ขท.นครราชสีมาที่ 3", "ขท.บุรีรัมย์", "ขท.ปราจีนบุรี", "ขท.สระแก้ว (วัฒนานคร)", "ขท.นครสวรรค์ที่ 1", "ขท.นครสวรรค์ที่ 2 (ตากฟ้า)", "ขท.ลพบุรีที่ 1", "ขท.ลพบุรีที่ 2 (ลำนารายณ์)", "ขท.สระบุรี", "ขท.สิงห์บุรี", "ขท.กาญจนบุรี", "ขท.ชัยนาท", "ขท.สุพรรณบุรีที่ 1", "ขท.สุพรรณบุรีที่ 2 (อู่ทอง)", "ขท.อ่างทอง", "ขท.อุทัยธานี", "ขท.กรุงเทพ", "ขท.ธนบุรี", "ขท.นครนายก", "ขท.นนทบุรี", "ขท.ปทุมธานี", "ขท.สมุทรปราการ", "ขท.สมุทรสาคร", "ขท.อยุธยา", "ขท.จันทบุรี", "ขท.ฉะเชิงเทรา", "ขท.ชลบุรีที่ 1", "ขท.ชลบุรีที่ 2", "ขท.ตราด", "ขท.ระยอง", "ขท.ชุมพร", "ขท.นครปฐม", "ขท.ประจวบคีรีขันธ์ (หัวหิน)", "ขท.เพชรบุรี", "ขท.ราชบุรี", "ขท.สมุทรสงคราม", "ขท.นครศรีธรรมราชที่ 1", "ขท.นครศรีธรรมราชที่ 2 (ทุ่งสง)", "ขท.พัทลุง", "ขท.สุราษฎร์ธานีที่ 1", "ขท.สุราษฎร์ธานีที่ 2 (กาญจนดิษฐ์)", "ขท.สุราษฎร์ธานีที่ 3 (เวียงสระ)", "ขท.กระบี่", "ขท.ตรัง", "ขท.พังงา", "ขท.ภูเก็ต", "ขท.ระนอง", "ขท.นราธิวาส", "ขท.ปัตตานี", "ขท.ยะลา", "ขท.สงขลาที่ 1", "ขท.สงขลาที่ 2 (นาหม่อม)", "ขท.สตูล"];let D=[],DET={},X={};
+const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.17/1'],['ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ทช.84/1'],['ป่าชายเลน','ทช.84/1'],['ป่าไม้ตามมาตรา 4(1)','ป.84-1'],['ป่าไม้ถาวร','ป.84-1']],DO=["ขท.เชียงใหม่ที่ 1", "ขท.เชียงใหม่ที่ 2", "ขท.เชียงใหม่ที่ 3", "ขท.แม่ฮ่องสอน", "ขท.ลำปางที่ 1", "ขท.ลำปางที่ 2", "ขท.ลำพูน", "ขท.เชียงรายที่ 1", "ขท.เชียงรายที่ 2", "ขท.น่านที่ 1", "ขท.น่านที่ 2", "ขท.พะเยา", "ขท.แพร่", "ขท.นครพนม", "ขท.บึงกาฬ", "ขท.มุกดาหาร", "ขท.สกลนครที่ 1", "ขท.สกลนครที่ 2 (สว่างแดนดิน)", "ขท.หนองคาย", "ขท.กำแพงเพชร", "ขท.ตากที่ 1", "ขท.ตากที่ 2 (แม่สอด)", "ขท.สุโขทัย", "ขท.พิจิตร", "ขท.พิษณุโลกที่ 1", "ขท.พิษณุโลกที่ 2 (วังทอง)", "ขท.อุตรดิตถ์ที่ 1", "ขท.อุตรดิตถ์ที่ 2", "ขท.เพชรบูรณ์ที่ 1", "ขท.เพชรบูรณ์ที่ 2 (บึงสามพัน)", "ขท.เลยที่ 1", "ขท.เลยที่ 2 (ด่านซ้าย)", "ขท.หนองบัวลำภู", "ขท.ขอนแก่นที่ 1", "ขท.ขอนแก่นที่ 2 (ชุมแพ)", "ขท.ขอนแก่นที่ 3 (บ้านไผ่)", "ขท.ชัยภูมิ", "ขท.อุดรธานีที่ 1", "ขท.อุดรธานีที่ 2 (หนองหาน)", "ขท.กาฬสินธุ์", "ขท.มหาสารคาม", "ขท.ยโสธร", "ขท.ร้อยเอ็ด", "ขท.ศรีสะเกษที่ 1", "ขท.ศรีสะเกษที่ 2", "ขท.สุรินทร์", "ขท.อำนาจเจริญ", "ขท.อุบลราชธานีที่ 1", "ขท.อุบลราชธานีที่ 2", "ขท.นครราชสีมาที่ 1", "ขท.นครราชสีมาที่ 2", "ขท.นครราชสีมาที่ 3", "ขท.บุรีรัมย์", "ขท.ปราจีนบุรี", "ขท.สระแก้ว (วัฒนานคร)", "ขท.นครสวรรค์ที่ 1", "ขท.นครสวรรค์ที่ 2 (ตากฟ้า)", "ขท.ลพบุรีที่ 1", "ขท.ลพบุรีที่ 2 (ลำนารายณ์)", "ขท.สระบุรี", "ขท.สิงห์บุรี", "ขท.กาญจนบุรี", "ขท.ชัยนาท", "ขท.สุพรรณบุรีที่ 1", "ขท.สุพรรณบุรีที่ 2 (อู่ทอง)", "ขท.อ่างทอง", "ขท.อุทัยธานี", "ขท.กรุงเทพ", "ขท.ธนบุรี", "ขท.นครนายก", "ขท.นนทบุรี", "ขท.ปทุมธานี", "ขท.สมุทรปราการ", "ขท.สมุทรสาคร", "ขท.อยุธยา", "ขท.จันทบุรี", "ขท.ฉะเชิงเทรา", "ขท.ชลบุรีที่ 1", "ขท.ชลบุรีที่ 2", "ขท.ตราด", "ขท.ระยอง", "ขท.ชุมพร", "ขท.นครปฐม", "ขท.ประจวบคีรีขันธ์ (หัวหิน)", "ขท.เพชรบุรี", "ขท.ราชบุรี", "ขท.สมุทรสงคราม", "ขท.นครศรีธรรมราชที่ 1", "ขท.นครศรีธรรมราชที่ 2 (ทุ่งสง)", "ขท.พัทลุง", "ขท.สุราษฎร์ธานีที่ 1", "ขท.สุราษฎร์ธานีที่ 2 (กาญจนดิษฐ์)", "ขท.สุราษฎร์ธานีที่ 3 (เวียงสระ)", "ขท.กระบี่", "ขท.ตรัง", "ขท.พังงา", "ขท.ภูเก็ต", "ขท.ระนอง", "ขท.นราธิวาส", "ขท.ปัตตานี", "ขท.ยะลา", "ขท.สงขลาที่ 1", "ขท.สงขลาที่ 2 (นาหม่อม)", "ขท.สตูล"];let D=[],DET={},X={},AN=true;
 const $=s=>document.getElementById(s),S={r:'',t:'',q:'',k:'d',asc:1,o:new Set()};
 const sum=(r)=>{let a=[0,0,0];r.v.forEach((x,i)=>{if(S.t===''||+S.t===i)for(let j=0;j<3;j++)a[j]+=x[j]});return a};
 const tot=a=>a[0]+a[1]+a[2],pc=a=>tot(a)?Math.round(a[0]*100/tot(a)):0;
@@ -74,12 +82,12 @@ function init(){
  $('fr').innerHTML='<option value="">ทุก สทล.</option>'+[...new Set(D.map(r=>r.r))].map(r=>`<option>${r}</option>`).join('');
  $('ft').innerHTML='<option value="">ทุกประเภทป่า</option>'+T.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');
  render()}
-function render(){
+function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
  $('fr').value=S.r;$('ft').value=S.t;
  const rows=D.filter(r=>!S.r||r.r===S.r);
  const A=[0,0,0];rows.forEach(r=>sum(r).forEach((x,j)=>A[j]+=x));const t=tot(A);
  const kp=[['รายการทั้งหมด',t,'ตอนควบคุม × ประเภทป่า','var(--ac)'],['ส่งคำขอครบ',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ส่งคำขอบางส่วน',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)'],['ไม่ได้ส่งคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)']];
- $('kp').innerHTML=kp.map(k=>`<div class="card k" style="--c:${k[3]}"><div class="l">${k[0]}</div><div class="n">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div></div>`).join('');
+ $('kp').innerHTML=kp.map((k,i)=>`<div class="card k" style="--c:${k[3]};animation-delay:${i*.09}s"><div class="l">${k[0]}</div><div class="n" data-v="${k[1]}">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div></div>`).join('');cu();
  const dn=a=>{const T0=tot(a);if(!T0)return '<circle cx="50" cy="50" r="38" fill="none" stroke="var(--bd)" stroke-width="16"/>';let o=0;
   return [[0,'var(--ok)'],[2,'var(--pt)'],[1,'var(--no)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
    const s=`<circle data-s="${j}" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
@@ -103,9 +111,9 @@ document.addEventListener('click',e=>{
  const r=e.target.closest('[data-r]'),t=e.target.closest('[data-t]'),h=e.target.closest('th');
  if(r){const g=r.dataset.r;S.r=S.r===g?'':g;S.r?S.o.add(g):S.o.delete(g);render()}
  else if(t){S.t=S.t===t.dataset.t?'':t.dataset.t;render()}
- else if(h){const k=h.dataset.k;S.asc=S.k===k?-S.asc:1;S.k=k;render()}});
+ else if(h){const k=h.dataset.k;S.asc=S.k===k?-S.asc:1;S.k=k;AN=false;render()}});
 $('fr').onchange=e=>{S.r=e.target.value;render()};$('ft').onchange=e=>{S.t=e.target.value;render()};
-$('q').oninput=e=>{S.q=e.target.value.trim();render()};
+$('q').oninput=e=>{S.q=e.target.value.trim();AN=false;render()};
 $('rs').onclick=()=>{S.r=S.t=S.q='';S.o.clear();$('q').value='';render()};
 function openD(sg){const s=+sg.dataset.s,i0=sg.parentNode.dataset.sc.indexOf(':'),k=sg.parentNode.dataset.sc.slice(0,i0),v=sg.parentNode.dataset.sc.slice(i0+1);
  const SN=['ส่งคำขอครบ','ไม่ได้ส่งคำขอ','ส่งคำขอบางส่วน'];let rows,title,sub='';
@@ -117,6 +125,7 @@ function openD(sg){const s=+sg.dataset.s,i0=sg.parentNode.dataset.sc.indexOf(':'
  $('mb').className='mb';$('mb').innerHTML=`<button class="x">×</button><h3>${title}</h3><div class="sub">${sub} · เน้น: <b>${SN[s]}</b></div><table><thead><tr><th>${k==='d'?'ประเภทป่า':'แขวง'}</th><th${c(0)}>ส่งครบ</th><th${c(1)}>ไม่ได้ส่ง</th><th${c(2)}>บางส่วน</th><th>รวม</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${k!=='d'?`<a class="lk" data-det="${x.l}" data-dt="${k==='t'?v:''}">${x.l}</a>`:x.l}${x.m?`<small style="color:var(--mu)"> · ${x.m}</small>`:''}</td><td${c(0)}>${n(x.a[0])}</td><td${c(1)}>${n(x.a[1])}</td><td${c(2)}>${n(x.a[2])}</td><td>${tot(x.a)}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวม</td><td>${A[0]}</td><td>${A[1]}</td><td>${A[2]}</td><td>${tot(A)}</td></tr></tfoot></table>`;
  $('md').classList.add('on')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('md').classList.remove('on')});
+function cu(){document.querySelectorAll('.k .n').forEach(el=>{const v=+el.dataset.v;if(!document.body.classList.contains('an')){el.textContent=v.toLocaleString('th-TH');return}const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(v*(1-Math.pow(1-p,3))).toLocaleString('th-TH');if(p<1)requestAnimationFrame(f)};f(t0)})}
 function parse(txt){const rows=[];let f=[],c='',q=0;for(let i=0;i<txt.length;i++){const ch=txt[i];
  if(q){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++}else q=0}else c+=ch}
  else if(ch==='"')q=1;else if(ch===','){f.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;f.push(c);rows.push(f);f=[];c=''}else c+=ch}
@@ -148,8 +157,7 @@ function drawDet(){const d=X.d,all=DET[d]||[],reg=(D.find(r=>r.d===d)||{}).r||''
  if(cur)h+='</tbody></table>';
  $('mb').className='mb wide';
  $('mb').innerHTML=`<button class="x">×</button><h3>${d}</h3><div class="sub">${reg} · ${L.length} รายการ · พิกัดเป็น UTM (เมตร)</div><div class="tb2"><select id="dft" onchange="detF()"><option value="">ทุกประเภทป่า</option>${T.map((t,i)=>`<option value="${i}"${String(X.t)===String(i)?' selected':''}>${t[0]}</option>`).join('')}</select><select id="dfs" onchange="detF()"><option value="">ทุกสถานะ</option>${SS.map(s=>`<option${X.s===s?' selected':''}>${s}</option>`).join('')}</select></div>${h||'<p>ไม่มีรายการ</p>'}`}
-$('fi').onchange=async e=>{try{const n=fromCSV(dec(await e.target.files[0].arrayBuffer()));setSrc('ข้อมูลจากไฟล์ที่เลือก · '+n.toLocaleString('th-TH')+' แถว')}catch(_){alert('รูปแบบไฟล์ไม่ถูกต้อง — ใช้ CSV ที่ส่งออกจากแท็บ data (ต้องมีคอลัมน์ district_n, สทล, csv_type, status)')}};
-setSrc('กำลังโหลด data.csv ...');
-fetch('data.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=fromCSV(dec(b));setSrc('ข้อมูลจาก data.csv · '+n.toLocaleString('th-TH')+' แถว')}).catch(()=>setSrc('โหลด data.csv ไม่ได้ — กด "โหลด CSV ใหม่" เพื่อเลือกไฟล์เอง'));
+setSrc('กำลังโหลดข้อมูล ...');
+fetch('data.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=fromCSV(dec(b));setSrc('')}).catch(()=>setSrc('โหลด data.csv ไม่ได้ — ตรวจสอบว่าไฟล์อยู่โฟลเดอร์เดียวกับหน้านี้ และเปิดผ่านลิงก์เว็บ'));
 init();
 </script></body></html>

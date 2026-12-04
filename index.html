@@ -4,8 +4,8 @@
 <title>Dashboard สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f5ff;--card:#fff;--tx:#2b2b45;--mu:#7a7a99;--bd:#ebe8f7;--ln:#c9c6e0;--ok:#7be0b8;--no:#ff9bb0;--pt:#ffd77a;--ac:#7a6ff0;--h1:#d4c8ff;--h2:#b5e1ff;--h3:#bff5de;--htx:#2b2b45;--g1:#ece6ff;--g2:#dcf7ec}
-:root[data-theme=dark]{color-scheme:dark;--bg:#16152a;--card:#1f1e3a;--tx:#ecebff;--mu:#a3a2c6;--bd:#33325a;--ln:#4a4975;--ok:#6fdcb0;--no:#ff8aa3;--pt:#ffd36e;--ac:#b3a9ff;--h1:#4a3f9a;--h2:#2f5f9a;--h3:#2f7f69;--htx:#fff;--g1:#241f4a;--g2:#17314a}
+:root{color-scheme:light;--gap:12px;--bg:#f7f5ff;--card:#fff;--tx:#17172e;--mu:#58587a;--bd:#e4e0f5;--ln:#c4c0de;--ok:#55d9a6;--no:#ff7c9c;--pt:#ffc84a;--ac:#6a5de6;--h1:#d4c8ff;--h2:#b5e1ff;--h3:#bff5de;--htx:#2b2b45;--g1:#ece6ff;--g2:#dcf7ec}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16152a;--card:#1f1e3a;--tx:#f6f5ff;--mu:#bcbbdc;--bd:#33325a;--ln:#4a4975;--ok:#58e0ae;--no:#ff7d9a;--pt:#ffc955;--ac:#b3a9ff;--h1:#4a3f9a;--h2:#2f5f9a;--h3:#2f7f69;--htx:#fff;--g1:#241f4a;--g2:#17314a}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(1100px 480px at 8% -8%,var(--g1),transparent 60%),radial-gradient(900px 480px at 100% 0,var(--g2),transparent 55%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:'Sarabun',system-ui,sans-serif;font-size:14px;display:flex;flex-direction:column;overflow:hidden}
@@ -17,46 +17,47 @@ select,input[type=search],.btn{font:inherit;padding:7px 10px;border-radius:8px;b
 .sr{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--ac);border-radius:999px;padding:0 14px;box-shadow:0 2px 10px rgba(122,111,240,.25)}
 .sr:focus-within{box-shadow:0 0 0 4px rgba(122,111,240,.25)}
 .sr input[type=search]{border:0;background:transparent;outline:none;width:240px;padding:7px 0;border-radius:0}
-main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:10px;padding:10px 14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 6px 24px rgba(122,111,240,.10);display:flex;flex-direction:column;min-height:0}
-h2{margin:0 0 8px;font-size:15px;font-weight:600;flex:none}h2 small{color:var(--mu);font-weight:400;font-size:12px}
-.kpis{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.k{display:block;padding:10px 16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 70%);border-left:5px solid var(--c);transition:transform .25s,box-shadow .25s}
+main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:var(--gap);padding:var(--gap)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;box-shadow:0 6px 24px rgba(106,93,230,.12);display:flex;flex-direction:column;min-height:0;min-width:0}
+h2{margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--tx);flex:none}h2 small{color:var(--mu);font-weight:500;font-size:13px}
+.kpis{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.k{display:block;padding:14px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 70%);border-left:5px solid var(--c);transition:transform .25s,box-shadow .25s}
 .k:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(122,111,240,.18)}
-.k .l{color:var(--mu);font-size:12.5px}.k .n{font-size:26px;font-weight:700;line-height:1.15}.k .s{color:var(--mu);font-size:11.5px}
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(300px,30%) 1fr;gap:10px}
-.right{min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
-.lg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-bottom:6px;flex:none}.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.k .l{color:var(--tx);font-size:14.5px;font-weight:600}.k .n{font-size:36px;font-weight:800;line-height:1.1;letter-spacing:-.5px;color:color-mix(in srgb,var(--c) 40%,var(--tx))}.k .s{color:var(--mu);font-size:13px}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,33fr) minmax(0,67fr);gap:var(--gap)}
+.right{min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,55fr) minmax(0,45fr);gap:var(--gap)}
+.lg{flex:none;display:flex;gap:18px;align-items:center;font-size:13.5px;font-weight:600;color:var(--tx);justify-content:flex-end}.lg b{color:var(--mu);font-weight:500}.lg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;background:var(--c)}
 /* โดนัท 6 ประเภท (5 ประเภทป่า + กรมอุทยานฯ) */
-#ty{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}
+#ty{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--gap)}
+#ty .dc:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:50%}
 .dc{container-type:size;border:1px solid transparent;border-radius:12px;min-height:0;min-width:0;transition:transform .25s}
 .dc:hover{transform:translateY(-3px)}.dc.sel{border-color:var(--ac);background:rgba(127,127,127,.08)}
 .dc .in{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
-.dc svg{width:max(54px,min(100cqw,calc(100cqh - 84px)));aspect-ratio:1;height:auto;flex:none;color:var(--tx)}
+.dc svg{width:max(54px,min(100cqw,calc(100cqh - 88px)));aspect-ratio:1;height:auto;flex:none;color:var(--tx)}
 .dc svg circle[data-s]{cursor:pointer;transition:stroke-width .2s}.dc svg circle[data-s]:hover{stroke-width:19}
-.dc .lb{cursor:pointer;font-weight:600;font-size:13px;line-height:1.2}.dc .lb small{display:block;color:var(--mu);font-size:11px;font-weight:400}
-.dc .ds{font-size:11px;color:var(--mu)}
+.dc .lb{cursor:pointer;font-weight:700;font-size:15px;line-height:1.2;color:var(--tx)}.dc .lb small{display:block;color:var(--mu);font-size:12.5px;font-weight:500}
+.dc .ds{font-size:12.5px;color:var(--mu)}
 .lb:hover{color:var(--ac)}
 /* แท่งแนวตั้งรายสทล. (คลิก = เลือก สทล. เท่านั้น) */
 .vp{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden}
 .vi{display:grid;gap:5px;height:100%}
 .vc{display:flex;flex-direction:column;min-height:0;cursor:pointer;border:2px solid transparent;border-radius:10px;padding:2px 1px}
 .vc:hover{background:rgba(127,127,127,.08)}.vc.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card))}
-.vn{flex:none;text-align:center;font-size:11px;color:var(--mu);height:16px}
+.vn{flex:none;text-align:center;font-size:13.5px;font-weight:700;color:var(--tx);height:19px}
 .vz{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
-.vb{width:70%;max-width:44px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;background:var(--bd);min-height:4px}
+.vb{width:70%;max-width:52px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;background:var(--bd);min-height:4px}
 .vb i{display:block;width:100%}
-.vl{flex:none;text-align:center;font-size:11.5px;font-weight:600;padding-top:3px;white-space:nowrap}.vc.sel .vl{color:var(--ac)}
+.vl{flex:none;text-align:center;font-size:13.5px;font-weight:700;padding-top:3px;white-space:nowrap;color:var(--tx)}.vc.sel .vl{color:var(--ac)}
 .a{background:var(--ok)}.b{background:var(--no)}.p{background:var(--pt)}
 .tb{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex:none;flex-wrap:wrap}.tb h2{margin:0}
-.chip{background:color-mix(in srgb,var(--ac) 16%,var(--card));color:var(--ac);border-radius:8px;padding:3px 12px;font-weight:600;font-size:13px}
-.tb select{margin-left:auto;padding:4px 8px;font-size:12.5px}
-.dl{flex:1;min-height:0;overflow:auto}
-.dr{display:grid;grid-template-columns:minmax(120px,210px) 1fr 40px 44px;gap:8px;align-items:center;padding:5px 4px;border-bottom:1px dashed var(--bd)}
-.dr .lb{font-size:13px;line-height:1.2}.dr .lb small{display:block;color:var(--mu);font-size:11px}
-.hb{min-width:0}.sb{display:flex;height:18px;border-radius:8px;overflow:hidden;background:var(--bd)}.sb i{display:block;height:100%}
+.chip{background:color-mix(in srgb,var(--ac) 16%,var(--card));color:var(--ac);border-radius:8px;padding:3px 12px;font-weight:700;font-size:14.5px}
+.tb select{margin-left:auto;padding:4px 8px;font-size:13.5px}
+.dl{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.dr{flex:1 0 34px;max-height:64px;display:grid;grid-template-columns:minmax(130px,230px) 1fr 44px 50px;gap:10px;align-items:center;padding:3px 4px;border-bottom:1px dashed var(--ln)}
+.dr .lb{font-size:15px;font-weight:600;line-height:1.2}.dr .lb small{display:block;color:var(--mu);font-size:12.5px;font-weight:500}
+.hb{min-width:0;align-self:stretch;display:flex;align-items:center}.hb>div{flex:none;height:100%;display:flex;align-items:center}.sb{display:flex;flex:1;height:64%;min-height:16px;max-height:30px;border-radius:8px;overflow:hidden;background:var(--bd)}.sb i{display:block;height:100%}
 .sb i[data-s]{cursor:pointer}.sb i[data-s]:hover{filter:brightness(1.15);outline:2px solid var(--tx);outline-offset:-2px}
-.tn{text-align:right;font-weight:700}.pc{font-size:12px;text-align:right;color:var(--mu)}
+.tn{text-align:right;font-weight:800;font-size:16px}.pc{font-size:13.5px;font-weight:600;text-align:right;color:var(--mu)}
 .lk{color:var(--ac);cursor:pointer;text-decoration:underline dotted}.em{color:var(--mu);text-align:center;margin:20px}
 .z{color:var(--mu);opacity:.5}
 .md{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.md.on{display:flex}
@@ -104,6 +105,7 @@ h2{margin:0 0 8px;font-size:15px;font-weight:600;flex:none}h2 small{color:var(--
  .grid>.card,.right>.card{margin-bottom:0}
  .right{display:flex;flex-direction:column}
  #ty{grid-template-columns:repeat(3,1fr);grid-template-rows:none}
+ #ty .dc:last-child:nth-child(odd){grid-column:auto;width:auto}
  .dc{container-type:normal;padding:8px 4px}
  .dc svg{width:104px;height:104px}
  .vp{height:300px;flex:none}
@@ -115,7 +117,8 @@ h2{margin:0 0 8px;font-size:15px;font-weight:600;flex:none}h2 small{color:var(--
  main{padding:10px}
  .kpis{grid-template-columns:repeat(2,1fr)}.k .n{font-size:22px}
  #ty{grid-template-columns:repeat(2,1fr)}
- .dr{grid-template-columns:minmax(96px,130px) 1fr 32px 38px;gap:6px}
+ #ty .dc:last-child:nth-child(odd){grid-column:1/-1;width:50%}
+ .dr{grid-template-columns:minmax(96px,130px) 1fr 34px 42px;gap:6px}
  .md{padding:0}.mb,.mb.form{width:100vw;max-width:100vw;max-height:100vh;height:100vh;border-radius:0;padding:12px}
  #src{display:none}
 }
@@ -129,13 +132,13 @@ h2{margin:0 0 8px;font-size:15px;font-weight:600;flex:none}h2 small{color:var(--
 <span id="src" style="font-size:12px;opacity:.75"></span></div></header>
 <main>
 <div class="kpis" id="kp"></div>
+<div class="lg"><b>สีใช้ร่วมกันทุกกราฟ:</b><span style="--c:var(--ok)">คำขอครบถ้วน</span><span style="--c:var(--no)">ยังไม่ยื่นคำขอ</span><span style="--c:var(--pt)">แก้ไขคำขอ</span></div>
 <div class="grid">
  <div class="card"><h2>แยกตามประเภทป่า <small>(คลิกชื่อ=กรอง · คลิกวง=ดูรายละเอียด)</small></h2>
-  <div class="lg"><span style="--c:var(--ok)">คำขอครบถ้วน</span><span style="--c:var(--no)">ยังไม่ยื่นคำขอ</span><span style="--c:var(--pt)">แก้ไขคำขอ</span></div>
   <div id="ty"></div></div>
  <div class="right">
   <div class="card"><h2>ภาพรวมรายสำนักทางหลวง <small>(คลิกเพื่อเลือก สทล. · แสดงรายแขวงด้านล่าง)</small></h2><div class="vp" id="rg"></div></div>
-  <div class="card"><div class="tb"><h2>รายแขวงทางหลวง</h2><span class="chip" id="rc"></span><span id="cn" style="color:var(--mu);font-size:12.5px"></span>
+  <div class="card"><div class="tb"><h2>รายแขวงทางหลวง</h2><span class="chip" id="rc"></span><span id="cn" style="color:var(--mu);font-size:13.5px"></span>
    <select id="so" title="เรียงลำดับ"><option value="d">เรียงตามชื่อแขวง</option><option value="pd">% ครบ มาก → น้อย</option><option value="pa">% ครบ น้อย → มาก</option><option value="nb">ยังไม่ยื่นมากสุด</option><option value="tt">จำนวนคำขอมากสุด</option></select></div>
    <div class="dl" id="dl"></div></div>
  </div>
@@ -163,12 +166,12 @@ function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
   return [[0,'var(--ok)'],[1,'var(--no)'],[2,'var(--pt)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
    const s=`<circle data-s="${j}" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
  $('ty').innerHTML=T.map((x,i)=>{const a=[0,0,0];rows.forEach(r=>r.v[i].forEach((y,j)=>a[j]+=y));const q=tot(a);
-  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a)}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบถ้วน ${a[0]} · ยังไม่ยื่น ${a[1]} · แก้ไข ${a[2]}</div></div></div>`}).join('');
+  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a)}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบถ้วน ${a[0]} · ยังไม่ยื่น ${a[1]} · แก้ไข ${a[2]}</div></div></div>`}).join('');
  /* แท่งแนวตั้งรายสทล. : แสดงชื่อเต็ม เช่น สทล.01 ; คลิก = เลือก สทล. (ไม่เปิดรายละเอียด) */
  const rg=[...new Set(D.map(r=>r.r))];
  const RS=rg.map(g=>{const a=[0,0,0];D.filter(r=>r.r===g).forEach(r=>sum(r).forEach((y,j)=>a[j]+=y));return{g,a,t:tot(a)}});
  const mx=Math.max(1,...RS.map(x=>x.t));
- $('rg').innerHTML=`<div class="vi" style="grid-template-columns:repeat(${Math.max(1,RS.length)},minmax(46px,1fr));min-width:${RS.length*50}px">`+RS.map(x=>{const t=x.t||1;
+ $('rg').innerHTML=`<div class="vi" style="grid-template-columns:repeat(${Math.max(1,RS.length)},minmax(54px,1fr));min-width:${RS.length*58}px">`+RS.map(x=>{const t=x.t||1;
   return `<div class="vc ${S.r===x.g?'sel':''}" data-r="${x.g}" title="${x.g} · ${x.t} คำขอ · ครบ ${pc(x.a)}%"><div class="vn">${x.t}</div><div class="vz"><div class="vb" style="height:${x.t*100/mx}%"><i class="a" style="height:${x.a[0]*100/t}%" title="คำขอครบถ้วน ${x.a[0]}"></i><i class="b" style="height:${x.a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${x.a[1]}"></i><i class="p" style="height:${x.a[2]*100/t}%" title="แก้ไขคำขอ ${x.a[2]}"></i></div></div><div class="vl">${x.g.replace(/\s+/g,'')}</div></div>`}).join('')+'</div>';
  /* รายแขวง */
  let L=rows.filter(r=>!S.q||r.d.includes(S.q)).map(r=>{const a=sum(r);return{r:r.r,d:r.d,a:a[0],b:a[1],c:a[2],t:tot(a),p:pc(a),A:a}}).filter(x=>x.t>0);

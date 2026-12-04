@@ -35,7 +35,7 @@ h2{margin:0 0 12px;font-size:15px;font-weight:600}
 .dc .lb{cursor:pointer;font-weight:600}.dc .ds{font-size:11px;color:var(--mu);margin-top:3px}
 .cv{display:inline-block;width:16px;color:var(--ac);cursor:pointer}.row.sub{padding-left:22px;margin:3px 0}.row.sub .lb{font-size:12px;color:var(--mu)}
 .mb.wide{max-width:1100px}.mb h4{margin:16px 0 6px;font-size:14px}.mb h4 small{color:var(--mu);font-weight:400}.tb2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.dt{font-size:12.5px;table-layout:fixed;width:100%;min-width:900px}.dt td,.dt th{text-align:left!important;white-space:normal;overflow-wrap:anywhere}.dt td small{color:var(--mu)}.dt th:nth-child(1){width:19%}.dt th:nth-child(2){width:17%}.dt th:nth-child(3),.dt th:nth-child(4){width:14%}.dt th:nth-child(5){width:8%}.dt th:nth-child(6){width:13%}.dt th:nth-child(7){width:6%}.dt th:nth-child(8){width:9%}
+.dt{font-size:12.5px;table-layout:fixed;width:100%;min-width:900px}.dt td,.dt th{text-align:left!important;white-space:normal;overflow-wrap:anywhere}.dt td small{color:var(--mu)}.dt th:nth-child(1){width:12%}.dt th:nth-child(2){width:22%}.dt th:nth-child(3),.dt th:nth-child(4){width:15%}.dt th:nth-child(5){width:18%}.dt th:nth-child(6){width:8%}.dt th:nth-child(7){width:10%}
 .bd{padding:2px 9px;border-radius:10px;font-size:11.5px;color:#2b2b45}.bd.z{background:var(--bd);color:var(--mu)}.lk{color:var(--ac);cursor:pointer;text-decoration:underline dotted}
 .card{border-radius:16px;box-shadow:0 6px 24px rgba(122,111,240,.10);transition:transform .25s,box-shadow .25s}.k:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(122,111,240,.18)}
 .k{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 70%);border-top:0;border-left:5px solid var(--c)}
@@ -86,6 +86,19 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
 .sr input[type=search]{border:0;background:transparent;outline:none;width:240px;padding:7px 0;border-radius:0}
 .sr span{font-size:15px}
 
+/* ตารางสรุปตามแบบฟอร์ม (คลิกรายแขวง) */
+.mb.form{max-width:1500px;width:96vw}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}.tabs button{font:inherit;padding:6px 16px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ft{border-collapse:collapse;font-size:12px;table-layout:fixed;width:1340px}
+.ft th,.ft td{border:1px solid var(--bd);padding:4px 6px;text-align:center!important;white-space:normal;width:auto!important;position:static}
+.ft th{background:color-mix(in srgb,var(--ac) 14%,var(--card));font-weight:600}.ft th small{font-weight:400;color:var(--mu)}
+.ft td.pv{text-align:left!important;white-space:nowrap}
+.ft .gp{background:var(--bd);width:10px!important;padding:0;border-color:transparent}
+.ft .fa{background:color-mix(in srgb,var(--ok) 45%,var(--card))}.ft .fb{background:color-mix(in srgb,var(--no) 40%,var(--card))}.ft .fp{background:color-mix(in srgb,var(--pt) 55%,var(--card))}
+.ft .fz{background:color-mix(in srgb,var(--mu) 14%,var(--card));color:var(--mu)}.ft .fn{background:color-mix(in srgb,var(--ac) 14%,var(--card))}
+.ft tr.tt td{font-weight:700;border-top:2px solid var(--tx)}
+.note{font-size:11.5px;color:var(--mu);margin:10px 0 0;line-height:1.55}
+
 @media(max-width:860px){body{height:auto;overflow:auto}main{display:block}.kpis{grid-template-columns:repeat(2,1fr)}.grid{display:grid;grid-template-columns:1fr;margin-top:12px}.sc{max-height:420px}.row{grid-template-columns:110px 1fr 40px}main{padding:14px}.sr input[type=search]{width:160px}}
 </style></head><body>
 <header><div><h1>สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้</h1>
@@ -106,7 +119,8 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
 </main>
 <div class="md" id="md"><div class="mb" id="mb"></div></div>
 <script>
-const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.17/1'],['ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ทช.84/1'],['ป่าชายเลน','ทช.84/1'],['ป่าไม้ตามมาตรา 4(1)','ป.84-1'],['ป่าไม้ถาวร','ป.84-1']],DO=["ขท.เชียงใหม่ที่ 1", "ขท.เชียงใหม่ที่ 2", "ขท.เชียงใหม่ที่ 3", "ขท.แม่ฮ่องสอน", "ขท.ลำปางที่ 1", "ขท.ลำปางที่ 2", "ขท.ลำพูน", "ขท.เชียงรายที่ 1", "ขท.เชียงรายที่ 2", "ขท.น่านที่ 1", "ขท.น่านที่ 2", "ขท.พะเยา", "ขท.แพร่", "ขท.นครพนม", "ขท.บึงกาฬ", "ขท.มุกดาหาร", "ขท.สกลนครที่ 1", "ขท.สกลนครที่ 2 (สว่างแดนดิน)", "ขท.หนองคาย", "ขท.กำแพงเพชร", "ขท.ตากที่ 1", "ขท.ตากที่ 2 (แม่สอด)", "ขท.สุโขทัย", "ขท.พิจิตร", "ขท.พิษณุโลกที่ 1", "ขท.พิษณุโลกที่ 2 (วังทอง)", "ขท.อุตรดิตถ์ที่ 1", "ขท.อุตรดิตถ์ที่ 2", "ขท.เพชรบูรณ์ที่ 1", "ขท.เพชรบูรณ์ที่ 2 (บึงสามพัน)", "ขท.เลยที่ 1", "ขท.เลยที่ 2 (ด่านซ้าย)", "ขท.หนองบัวลำภู", "ขท.ขอนแก่นที่ 1", "ขท.ขอนแก่นที่ 2 (ชุมแพ)", "ขท.ขอนแก่นที่ 3 (บ้านไผ่)", "ขท.ชัยภูมิ", "ขท.อุดรธานีที่ 1", "ขท.อุดรธานีที่ 2 (หนองหาน)", "ขท.กาฬสินธุ์", "ขท.มหาสารคาม", "ขท.ยโสธร", "ขท.ร้อยเอ็ด", "ขท.ศรีสะเกษที่ 1", "ขท.ศรีสะเกษที่ 2", "ขท.สุรินทร์", "ขท.อำนาจเจริญ", "ขท.อุบลราชธานีที่ 1", "ขท.อุบลราชธานีที่ 2", "ขท.นครราชสีมาที่ 1", "ขท.นครราชสีมาที่ 2", "ขท.นครราชสีมาที่ 3", "ขท.บุรีรัมย์", "ขท.ปราจีนบุรี", "ขท.สระแก้ว (วัฒนานคร)", "ขท.นครสวรรค์ที่ 1", "ขท.นครสวรรค์ที่ 2 (ตากฟ้า)", "ขท.ลพบุรีที่ 1", "ขท.ลพบุรีที่ 2 (ลำนารายณ์)", "ขท.สระบุรี", "ขท.สิงห์บุรี", "ขท.กาญจนบุรี", "ขท.ชัยนาท", "ขท.สุพรรณบุรีที่ 1", "ขท.สุพรรณบุรีที่ 2 (อู่ทอง)", "ขท.อ่างทอง", "ขท.อุทัยธานี", "ขท.กรุงเทพ", "ขท.ธนบุรี", "ขท.นครนายก", "ขท.นนทบุรี", "ขท.ปทุมธานี", "ขท.สมุทรปราการ", "ขท.สมุทรสาคร", "ขท.อยุธยา", "ขท.จันทบุรี", "ขท.ฉะเชิงเทรา", "ขท.ชลบุรีที่ 1", "ขท.ชลบุรีที่ 2", "ขท.ตราด", "ขท.ระยอง", "ขท.ชุมพร", "ขท.นครปฐม", "ขท.ประจวบคีรีขันธ์ (หัวหิน)", "ขท.เพชรบุรี", "ขท.ราชบุรี", "ขท.สมุทรสงคราม", "ขท.นครศรีธรรมราชที่ 1", "ขท.นครศรีธรรมราชที่ 2 (ทุ่งสง)", "ขท.พัทลุง", "ขท.สุราษฎร์ธานีที่ 1", "ขท.สุราษฎร์ธานีที่ 2 (กาญจนดิษฐ์)", "ขท.สุราษฎร์ธานีที่ 3 (เวียงสระ)", "ขท.กระบี่", "ขท.ตรัง", "ขท.พังงา", "ขท.ภูเก็ต", "ขท.ระนอง", "ขท.นราธิวาส", "ขท.ปัตตานี", "ขท.ยะลา", "ขท.สงขลาที่ 1", "ขท.สงขลาที่ 2 (นาหม่อม)", "ขท.สตูล"];let D=[],DET={},X={},AN=true;
+const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.17/1'],['ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ทช.84/1'],['ป่าชายเลน','ทช.84/1'],['ป่าไม้ตามมาตรา 4(1)','ป.84-1'],['ป่าไม้ถาวร','ป.84-1']];
+let D=[],AG={},DET={},X={},AN=true;
 const $=s=>document.getElementById(s),S={r:'',t:'',q:'',k:'d',asc:1,o:new Set()};
 const sum=(r)=>{let a=[0,0,0];r.v.forEach((x,i)=>{if(S.t===''||+S.t===i)for(let j=0;j<3;j++)a[j]+=x[j]});return a};
 const tot=a=>a[0]+a[1]+a[2],pc=a=>tot(a)?Math.round(a[0]*100/tot(a)):0;
@@ -117,16 +131,16 @@ function init(){
 function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
  const rows=D.filter(r=>!S.r||r.r===S.r);
  const A=[0,0,0];rows.forEach(r=>sum(r).forEach((x,j)=>A[j]+=x));const t=tot(A);
- const kp=[['รายการทั้งหมด',t,'ตอนควบคุม × ประเภทป่า','var(--ac)'],['ส่งคำขอครบ',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ส่งคำขอบางส่วน',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)'],['ไม่ได้ส่งคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)']];
+ const kp=[['คำขอทั้งหมด',t,'ทางหลวง × จังหวัด × ประเภทป่า','var(--ac)'],['ส่งคำขอครบ',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ส่งคำขอบางส่วน',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)'],['ไม่ได้ส่งคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)']];
  $('kp').innerHTML=kp.map((k,i)=>`<div class="card k" style="--c:${k[3]};animation-delay:${i*.09}s"><div class="l">${k[0]}</div><div class="n" data-v="${k[1]}">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div></div>`).join('');cu();
  const dn=a=>{const T0=tot(a);if(!T0)return '<circle cx="50" cy="50" r="38" fill="none" stroke="var(--bd)" stroke-width="16"/>';let o=0;
   return [[0,'var(--ok)'],[2,'var(--pt)'],[1,'var(--no)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
    const s=`<circle data-s="${j}" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
  $('ty').innerHTML='<div class="dg">'+T.map((x,i)=>{const a=[0,0,0];rows.forEach(r=>r.v[i].forEach((y,j)=>a[j]+=y));const q=tot(a);
-  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a)}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="tx"><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} รายการ</small></div><div class="ds">ครบ ${a[0]} · บางส่วน ${a[2]} · ไม่ส่ง ${a[1]}</div></div></div>`}).join('')+'</div>';
+  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a)}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="tx"><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบ ${a[0]} · บางส่วน ${a[2]} · ไม่ส่ง ${a[1]}</div></div></div>`}).join('')+'</div>';
  const rg=[...new Set(D.map(r=>r.r))];
  $('rg').innerHTML=rg.map(g=>{const L=D.filter(r=>r.r===g),a=[0,0,0];L.forEach(r=>sum(r).forEach((y,j)=>a[j]+=y));const op=S.o.has(g);
-  return `<div class="row c ${S.r===g?'sel':''}" data-r="${g}"><div class="lb">${g}<small>${L.length} แขวง · ${tot(a)} รายการ</small></div>${sb(a,"r:"+g)}<div class="pc">${pc(a)}%</div></div>`}).join('');
+  return `<div class="row c ${S.r===g?'sel':''}" data-r="${g}"><div class="lb">${g}<small>${L.length} แขวง · ${tot(a)} คำขอ</small></div>${sb(a,"r:"+g)}<div class="pc">${pc(a)}%</div></div>`}).join('');
  const H=[['r','สทล.'],['d','แขวง'],['a','ส่งครบ'],['c','บางส่วน'],['b','ไม่ได้ส่ง'],['t','รวม'],['p','% ครบ']];
  $('th').innerHTML=H.map(h=>`<th data-k="${h[0]}">${h[1]}${S.k===h[0]?(S.asc>0?' ▲':' ▼'):''}</th>`).join('');
  let L=rows.filter(r=>!S.q||r.d.includes(S.q)).map(r=>{const a=sum(r);return{r:r.r,d:r.d,a:a[0],b:a[1],c:a[2],t:tot(a),p:pc(a),A:a}});
@@ -159,37 +173,58 @@ function openD(sg){const s=+sg.dataset.s,i0=sg.parentNode.dataset.sc.indexOf(':'
  $('md').classList.add('on')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('md').classList.remove('on')});
 function cu(){document.querySelectorAll('.k .n').forEach(el=>{const v=+el.dataset.v;if(!document.body.classList.contains('an')){el.textContent=v.toLocaleString('th-TH');return}const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(v*(1-Math.pow(1-p,3))).toLocaleString('th-TH');if(p<1)requestAnimationFrame(f)};f(t0)})}
-function parse(txt){const rows=[];let f=[],c='',q=0;for(let i=0;i<txt.length;i++){const ch=txt[i];
+function parse(txt,cb){let f=[],c='',q=0;for(let i=0;i<txt.length;i++){const ch=txt[i];
  if(q){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++}else q=0}else c+=ch}
- else if(ch==='"')q=1;else if(ch===','){f.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;f.push(c);rows.push(f);f=[];c=''}else c+=ch}
- if(c||f.length){f.push(c);rows.push(f)}return rows}
-const TM={'ป่าสงวนแห่งชาติ':0,'ป่าชายเลนในเขตป่าสงวนแห่งชาติ':1,'ป่าชายเลน':2,'ป่าไม้ถาวร':4},tix=s=>s.startsWith('ป่าไม้ตามมาตรา 4(1)')?3:(s in TM?TM[s]:-1);
+ else if(ch==='"')q=1;else if(ch===','){f.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;f.push(c);cb(f);f=[];c=''}else c+=ch}
+ if(c||f.length){f.push(c);cb(f)}}
+/* กลุ่มประเภทป่า: 0-4 = ประเภทที่ต้องยื่นคำขอ (ตรงกับ T), 5 = พื้นที่กรมอุทยานฯ (ไม่ต้องยื่น) */
+const TM={'ป่าสงวนแห่งชาติ':0,'ป่าชายเลนในเขตป่าสงวนแห่งชาติ':1,'ป่าชายเลน':2,'ป่าไม้ถาวร':4,'อุทยานแห่งชาติ':5,'เขตรักษาพันธุ์สัตว์ป่า':5,'เขตห้ามล่าสัตว์ป่า':5,'วนอุทยาน':5};
+const gi=s=>s.startsWith('ป่าไม้ตามมาตรา 4(1)')?3:(Object.prototype.hasOwnProperty.call(TM,s)?TM[s]:-1);
+const GN=T.map(x=>x[0]).concat('พื้นที่กรมอุทยานแห่งชาติ สัตว์ป่าและพันธุ์พืช'),OK='คำขอครบถ้วน',NO='ยังไม่ยื่นคำขอ';
 const dec=b=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(_){return new TextDecoder('windows-874').decode(b)}};
 const setSrc=x=>{$('src').textContent=x};
-function fromCSV(s){const nm=x=>(x||'').trim(),R=parse(s.replace(/^\uFEFF/,'')).filter(r=>r.length>5),h=R[0].map(nm),I={};
- ['route','route_name','control','name','km_start','km_end','district_n','สทล','csv_type','csv_name','x_start','y_start','x_end','y_end','area','Target_Agc','src_file','type','status','join'].forEach(k=>I[k]=h.indexOf(k));
- if(['district_n','สทล','csv_type','status'].some(k=>I[k]<0)||(I.join<0&&(I.route<0||I.control<0)))throw new Error('format');
- const G={},dt={},rg={};let n=0;
- R.slice(1).forEach(r=>{const g=k=>I[k]<0?'':nm(r[I[k]]),t=tix(g('csv_type')),z=g('สทล');if(t<0||!/^สทล\.\s*\d/.test(z))return;
-  const d=g('district_n'),k=g('join')||g('route')+'_'+g('control'),st=g('status'),q=d+'\t'+k+'\t'+t;n++;rg[d]=z;
-  const o=G[q]||(G[q]={d,t,a:0,n:0});o.n++;if(st==='มีคำขอ')o.a++;
-  (dt[d]=dt[d]||[]).push({r:g('route'),rn:g('route_name'),c:g('control'),n:g('name'),s:g('km_start'),e:g('km_end'),t,a:g('csv_name'),xs:g('x_start'),ys:g('y_start'),xe:g('x_end'),ye:g('y_end'),ar:g('area'),g:g('Target_Agc'),y:g('type'),st})});
- const V={};Object.values(G).forEach(x=>{const v=V[x.d]||(V[x.d]=T.map(()=>[0,0,0]));v[x.t][x.a===0?1:x.a===x.n?0:2]++});
- const od=d=>{const i=DO.indexOf(d);return i<0?999:i};
- const nd=Object.keys(V).map(d=>({r:rg[d],d,v:V[d]})).sort((a,b)=>a.r.localeCompare(b.r)||od(a.d)-od(b.d)||a.d.localeCompare(b.d,'th'));
- if(!nd.length)throw new Error('empty');D=nd;DET=dt;S.r=S.t='';S.o.clear();init();return n}
+function fromCSV(s){const nm=x=>(x||'').trim(),AGG={},dt={},rg={};let I=null,cnt=0;
+ if(s.charCodeAt(0)===0xFEFF)s=s.slice(1);
+ parse(s,r=>{if(r.length<9)return;
+  if(!I){const h=r.map(nm);I={};['route','route_name','km_start','csv_type','csv_name','Target_Agc','type','status','district_n','division_n','PROV_NAM_T','x_start','y_start','x_end','y_end'].forEach(k=>I[k]=h.indexOf(k));
+   if(['route','csv_type','status','district_n','division_n','PROV_NAM_T'].some(k=>I[k]<0))throw new Error('format');return}
+  const g=k=>I[k]<0?'':nm(r[I[k]]),gp=gi(g('csv_type')),z=g('division_n');if(gp<0||!/^สทล\.\s*\d/.test(z))return;
+  const d=g('district_n'),st=g('status'),pv=g('PROV_NAM_T').replace(/^จ\./,''),k=g('route')+'\t'+pv;cnt++;rg[d]=z;
+  const a=AGG[d]||(AGG[d]={}),o=a[k]||(a[k]=[0,1,2,3,4,5].map(()=>[0,0,0])),x=o[gp];x[0]++;if(st===OK)x[1]++;else if(st===NO)x[2]++;
+  (dt[d]=dt[d]||[]).push({r:g('route'),rn:g('route_name'),pv,g:gp,a:g('csv_name'),xs:g('x_start'),ys:g('y_start'),xe:g('x_end'),ye:g('y_end'),ag:g('Target_Agc'),y:g('type'),st,s:g('km_start')})});
+ const V={};for(const d in AGG){const v=T.map(()=>[0,0,0]);let any=0;
+  for(const k in AGG[d])AGG[d][k].forEach((x,g)=>{if(g>4||x[1]+x[2]===0)return;v[g][x[2]===0?0:x[1]===0?1:2]++;any=1});if(any)V[d]=v}
+ const nd=Object.keys(V).map(d=>({r:rg[d],d,v:V[d]})).sort((a,b)=>a.r.localeCompare(b.r)||a.d.localeCompare(b.d,'th'));
+ if(!nd.length)throw new Error('empty');D=nd;AG=AGG;DET=dt;S.r=S.t='';S.o.clear();init();return cnt}
+/* ===== หน้าต่างรายแขวง: สรุปตามแบบฟอร์ม + รายละเอียดรายพื้นที่ ===== */
+function openDet(d,t,s){X={d,t:t===undefined?'':t,s:s||'',v:'f'};drawDet();$('md').classList.add('on')}
+function setV(v){X.v=v;drawDet()}
 function detF(){X.t=$('dft').value;X.s=$('dfs').value;drawDet()}
-function openDet(d,t,s){X={d,t:t===undefined?'':t,s:s||''};drawDet();$('md').classList.add('on')}
-function drawDet(){const d=X.d,all=DET[d]||[],reg=(D.find(r=>r.d===d)||{}).r||'';
- const L=all.filter(x=>(X.t===''||x.t==X.t)&&(!X.s||x.st===X.s)).sort((a,b)=>(+a.r||0)-(+b.r||0)||(+a.c||0)-(+b.c||0)||(+a.s||0)-(+b.s||0));
- const SS=[...new Set(all.map(x=>x.st))],cl={'มีคำขอ':'a','ยังไม่มีคำขอ':'b','คำขอผิดประเภท':'p'},f0=v=>v===''?'':Math.round(+v),z='<span class="z">-</span>';
- let h='',cur='';
- L.forEach(x=>{const rk=x.r+'|'+x.rn;if(rk!==cur){if(cur)h+='</tbody></table>';cur=rk;h+=`<h4>ทางหลวงหมายเลข ${x.r} <small>${x.rn}</small></h4><table class="dt"><thead><tr><th>ตอน</th><th>ประเภทป่า / พื้นที่</th><th>พิกัดเริ่ม (E, N)</th><th>พิกัดสิ้นสุด (E, N)</th><th>พื้นที่</th><th>ยื่นหน่วยงาน</th><th>แบบ</th><th>สถานะ</th></tr></thead><tbody>`}
-  h+=`<tr><td>${x.c}<small> ${x.n}</small></td><td>${T[x.t][0]}<small> ${x.a}</small></td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ar===''?'':(+x.ar).toLocaleString('th-TH',{maximumFractionDigits:2})}</td><td>${x.g||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${x.st||'-'}</span></td></tr>`});
+function drawDet(){const d=X.d,reg=(D.find(r=>r.d===d)||{}).r||'';
+ $('mb').className='mb form';
+ $('mb').innerHTML=`<button class="x">×</button><h3>${d}</h3><div class="sub">${reg}</div><div class="tabs"><button class="${X.v==='f'?'on':''}" onclick="setV('f')">สรุปตามแบบฟอร์ม</button><button class="${X.v==='d'?'on':''}" onclick="setV('d')">รายละเอียดรายพื้นที่</button></div>${X.v==='f'?formT(d):listT(d)}`}
+function formT(d){const a=AG[d]||{},DG=[3,4,0,1,2,5];
+ const ks=Object.keys(a).sort((p,q)=>{const x=p.split('\t'),y=q.split('\t');return (+x[0]||0)-(+y[0]||0)||x[0].localeCompare(y[0])||x[1].localeCompare(y[1],'th')});
+ if(!ks.length)return '<p>ไม่มีข้อมูล</p>';
+ const RT=[];ks.forEach(k=>{const r=k.split('\t')[0],l=RT[RT.length-1];if(l&&l.r===r)l.k.push(k);else RT.push({r,k:[k]})});
+ const v=x=>x?x:'-',TL=[0,0,0,0],TR=DG.map(()=>[0,0,0]);let h='';
+ RT.forEach(R=>{const q=[0,0,0,0],m=R.k.length;
+  R.k.forEach(k=>a[k].forEach((x,g)=>{if(g<5&&x[1]+x[2]>0){q[0]++;q[x[2]===0?1:x[1]===0?2:3]++}}));q.forEach((y,j)=>TL[j]+=y);
+  R.k.forEach((k,i)=>{h+='<tr>'+(i?'':`<td rowspan="${m}">${R.r}</td><td rowspan="${m}">${v(q[0])}</td><td rowspan="${m}" class="${q[1]?'fa':''}">${v(q[1])}</td><td rowspan="${m}" class="${q[2]?'fb':''}">${v(q[2])}</td><td rowspan="${m}" class="${q[3]?'fp':''}">${v(q[3])}</td>`)+`<td class="gp"></td><td class="pv">${k.split('\t')[1]}</td>`;
+   DG.forEach((g,j)=>{const x=a[k][g];TR[j][0]+=x[0];TR[j][1]+=x[1];TR[j][2]+=x[2];
+    let c=['fz','fz','fz'];if(x[0]){if(g===5)c=['fn','fz','fz'];else if(x[1]+x[2]>0){const y=x[2]===0?'fa':x[1]===0?'fb':'fp';c=[y,y,y]}}
+    h+=`<td class="${c[0]}">${v(x[0])}</td><td class="${c[1]}">${v(x[1])}</td><td class="${c[2]}">${v(x[2])}</td>`});h+='</tr>'})});
+ h+=`<tr class="tt"><td>รวม</td><td>${v(TL[0])}</td><td>${v(TL[1])}</td><td>${v(TL[2])}</td><td>${v(TL[3])}</td><td class="gp"></td><td></td>`+TR.map(x=>`<td>${v(x[0])}</td><td>${v(x[1])}</td><td>${v(x[2])}</td>`).join('')+'</tr>';
+ const hd=`<thead><tr><th rowspan="3">หมายเลข<br>ทางหลวง</th><th rowspan="3">จำนวนคำขอ<br>ทั้งหมดที่ต้องยื่น<br><small>(1 คำขอต่อ 1 ประเภทป่า/จังหวัด)</small></th><th colspan="3">สถานะการยื่นคำขอตามประเภทป่า/จำนวนคำขอ</th><th rowspan="3" class="gp"></th><th rowspan="3">จังหวัด</th><th colspan="18">จำนวนช่วงของพื้นที่ซ้อนทับจำแนกตามประเภทป่า (1 ประเภทป่า ต่อ 1 คำขอ)</th></tr><tr><th rowspan="2">คำขอครบถ้วน<br>(จำนวนคำขอ)</th><th colspan="2">คำขอไม่สมบูรณ์</th>${DG.map(g=>`<th colspan="3">${GN[g]}</th>`).join('')}</tr><tr><th>ยังไม่ยื่น<br>คำขอ</th><th>แก้ไขคำขอที่ยื่นแล้ว<br><small>(ช่วงพื้นที่ซ้อนทับไม่ครบ)</small></th>${DG.map(g=>`<th>พื้นที่<br>ซ้อนทับ</th><th>ยื่น</th><th>${g===3?'ช่วงที่<br>ตกหล่น':'ไม่ได้<br>ยื่น'}</th>`).join('')}</tr></thead>`;
+ return `<div style="overflow:auto"><table class="ft"><colgroup><col style="width:70px"><col style="width:100px"><col style="width:80px"><col style="width:80px"><col style="width:110px"><col style="width:8px"><col style="width:100px">${DG.map(()=>'<col style="width:44px"><col style="width:44px"><col style="width:44px">').join('')}</colgroup>${hd}<tbody>${h}</tbody></table></div><p class="note">1 คำขอ = 1 ทางหลวง × 1 จังหวัด × 1 ประเภทป่า · "ยื่น" = พื้นที่ซ้อนทับที่สถานะ "คำขอครบถ้วน" · "ไม่ได้ยื่น / ช่วงที่ตกหล่น" = "ยังไม่ยื่นคำขอ" · คำขอครบถ้วน = ยื่นครบทุกพื้นที่ · แก้ไขคำขอ = ยื่นแล้วบางส่วน · พื้นที่กรมอุทยานฯ (อุทยานแห่งชาติ เขตรักษาพันธุ์สัตว์ป่า เขตห้ามล่าสัตว์ป่า วนอุทยาน) สถานะเป็น "-" จึงนับเฉพาะพื้นที่ซ้อนทับ ไม่นับเป็นคำขอ · ไม่รวมเขตปฏิรูปที่ดิน (ส.ป.ก.)</p>`}
+function listT(d){const all=DET[d]||[],z='<span class="z">-</span>',f0=v=>v===''?'':Math.round(+v),cl={[OK]:'a',[NO]:'b'};
+ const L=all.filter(x=>(X.t===''||x.g==X.t)&&(!X.s||x.st===X.s)).sort((a,b)=>(+a.r||0)-(+b.r||0)||a.pv.localeCompare(b.pv,'th')||a.g-b.g||(+a.s||0)-(+b.s||0));
+ const SS=[...new Set(all.map(x=>x.st))];let h='',cur='';
+ L.forEach(x=>{const rk=x.r+'|'+x.rn;if(rk!==cur){if(cur)h+='</tbody></table>';cur=rk;h+=`<h4>ทางหลวงหมายเลข ${x.r} <small>${x.rn}</small></h4><table class="dt"><thead><tr><th>จังหวัด</th><th>ประเภทป่า / พื้นที่</th><th>พิกัดเริ่ม (E, N)</th><th>พิกัดสิ้นสุด (E, N)</th><th>ยื่นหน่วยงาน</th><th>แบบ</th><th>สถานะ</th></tr></thead><tbody>`}
+  h+=`<tr><td>${x.pv}</td><td>${GN[x.g]}<small> ${x.a}</small></td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${x.st||'-'}</span></td></tr>`});
  if(cur)h+='</tbody></table>';
- $('mb').className='mb wide';
- $('mb').innerHTML=`<button class="x">×</button><h3>${d}</h3><div class="sub">${reg} · ${L.length} รายการ · พิกัดเป็น UTM (เมตร)</div><div class="tb2"><select id="dft" onchange="detF()"><option value="">ทุกประเภทป่า</option>${T.map((t,i)=>`<option value="${i}"${String(X.t)===String(i)?' selected':''}>${t[0]}</option>`).join('')}</select><select id="dfs" onchange="detF()"><option value="">ทุกสถานะ</option>${SS.map(s=>`<option${X.s===s?' selected':''}>${s}</option>`).join('')}</select></div>${h||'<p>ไม่มีรายการ</p>'}`}
+ return `<div class="tb2"><select id="dft" onchange="detF()"><option value="">ทุกประเภทป่า</option>${GN.map((t,i)=>`<option value="${i}"${String(X.t)===String(i)?' selected':''}>${t}</option>`).join('')}</select><select id="dfs" onchange="detF()"><option value="">ทุกสถานะ</option>${SS.map(s=>`<option${X.s===s?' selected':''}>${s}</option>`).join('')}</select><span class="sub" style="margin:auto 0">${L.length} รายการ · พิกัดเป็น UTM (เมตร)</span></div><div style="overflow:auto">${h||'<p>ไม่มีรายการ</p>'}</div>`}
 setSrc('กำลังโหลดข้อมูล ...');
-fetch('data.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const n=fromCSV(dec(b));setSrc('')}).catch(()=>setSrc('โหลด data.csv ไม่ได้ — ตรวจสอบว่าไฟล์อยู่โฟลเดอร์เดียวกับหน้านี้ และเปิดผ่านลิงก์เว็บ'));
+fetch('data.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{fromCSV(dec(b));setSrc('')}).catch(()=>setSrc('โหลด data.csv ไม่ได้ — ตรวจสอบว่าไฟล์อยู่โฟลเดอร์เดียวกับหน้านี้ และเปิดผ่านลิงก์เว็บ'));
 init();
 </script></body></html>

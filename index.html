@@ -283,7 +283,7 @@ function formT(d){const M=formModel(d);if(!M)return '<p>ไม่มีข้อ
   +`<tr><th rowspan="2">ยังไม่ยื่น<br>คำขอ</th><th rowspan="2">แก้ไขคำขอที่ยื่นแล้ว<br><small>(ช่วงพื้นที่ซ้อนทับไม่ครบ)</small></th>${ags.map(A=>A.types.map((g,i)=>`<th colspan="3" class="${i?'g':'ga'}">${GN[g]}</th>`).join('')).join('')}</tr>`
   +`<tr>${cols.map((c,i)=>`<th class="${cg(i).trim()}">พื้นที่<br>ซ้อนทับ</th><th>ยื่น</th><th>ช่วงที่<br>ตกหล่น</th>`).join('')}</tr></thead>`;
  const W=64+100+96+84+80+120+8+100+NC*3*46,E=execT(d);
- const ex=E?`<div class="exe"><h4>สรุปเพื่อรายงานผู้บริหาร</h4><p>${E.h}</p><ul>${E.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+ const ex=E?`<div class="exe"><h4>สรุป</h4><p>${E.h}</p><ul>${E.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
  return `<div style="overflow:auto"><table class="ft" style="width:${W}px"><colgroup><col style="width:64px"><col style="width:100px"><col style="width:96px"><col style="width:84px"><col style="width:80px"><col style="width:120px"><col style="width:8px"><col style="width:100px">${cols.map(()=>'<col style="width:46px"><col style="width:46px"><col style="width:46px">').join('')}</colgroup>${hd}<tbody>${h}</tbody></table></div>${ex}<p class="note">${NOTE}</p>`}
 function listRows(d){const all=DET[d]||[];
  return all.filter(x=>(X.t===''||x.g==X.t)&&(!X.s||x.st===X.s)).sort((a,b)=>(+a.r||0)-(+b.r||0)||a.pv.localeCompare(b.pv,'th')||a.g-b.g||(+a.os||+a.s||0)-(+b.os||+b.s||0))}
@@ -341,7 +341,7 @@ function xForm(wb,d,reg){const M=formModel(d),ws=wb.addWorksheet('สรุป�
  /* ข้อความสรุปผู้บริหาร + หมายเหตุ */
  const E=execT(d),strip=s=>s.replace(/<[^>]+>/g,''),mc=Math.min(NC,18);let nr=TRW+2;
  const line=(t,o={})=>{const x=ws.getCell(nr,1);x.value=t;x.font={name:'Sarabun',size:o.size||10,bold:!!o.b,italic:!!o.i,color:o.c?{argb:o.c}:undefined};x.alignment={wrapText:true,vertical:'top',horizontal:'left'};ws.mergeCells(nr,1,nr,mc);ws.getRow(nr).height=o.h||(Math.ceil(t.length/(mc*9))*15+4);nr++};
- if(E){line('สรุปเพื่อรายงานผู้บริหาร',{b:1,size:12,h:22});line(strip(E.h),{b:1,size:11,h:24});E.items.forEach(t=>line('• '+strip(t)));nr++}
+ if(E){line('สรุป',{b:1,size:12,h:22});line(strip(E.h),{b:1,size:11,h:24});E.items.forEach(t=>line('• '+strip(t)));nr++}
  line('หมายเหตุ: '+NOTE,{i:1,size:9,c:'FF7A7A99'})}
 function xList(wb,d,reg){const ws=wb.addWorksheet('รายละเอียดรายพื้นที่'),L=listRows(d),NC=14,H0=3,f0=v=>v===''?'':Math.round(+v);
  const W=[10,34,16,34,30,10,10,11,12,11,12,16,8,18];W.forEach((w,i)=>ws.getColumn(i+1).width=w);

@@ -80,7 +80,7 @@ h2{margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--tx);flex:none}h2 
 .hero .vn{font-size:17px;font-weight:800;height:22px}
 .hero .vl{display:flex;flex-direction:column;align-items:center;line-height:1.05;margin-top:5px;padding:4px 2px;border-radius:12px;background:color-mix(in srgb,var(--ac) 13%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
 .hero .vc.sel .vl{background:var(--ac);color:#fff}.hero .vl .pf{font-size:11px;font-weight:600;opacity:.85}.hero .vl b{font-size:19px;font-weight:800}
-.hero .vw{width:80%;max-width:62px}.hero .vz{padding-top:32px}
+.hero .vw{width:80%;max-width:62px}.hero .vz{padding-top:8px}
 .exe ul ul{margin-top:4px}.exe li{margin:3px 0}
 .exe h4{margin:0 0 4px;font-size:14px}.exe h4.s2{margin-top:10px}.exe p{margin:2px 0 4px;font-size:14.5px}.exe ul{margin:2px 0 0 18px;padding:0}
 .ft .ga{border-left:3px solid var(--tx)}
@@ -113,7 +113,7 @@ header{overflow:hidden;padding-bottom:24px!important}header>div,header>.bar{posi
 .lg{justify-content:space-between!important}.lgs{display:flex;gap:18px;flex:none}
 #tp{flex:1 1 0;display:flex;gap:8px;align-items:center;min-width:0;overflow:hidden;white-space:nowrap;font-size:13.5px;font-weight:600}
 #tp .tpc{background:color-mix(in srgb,var(--no) 26%,var(--card));border-radius:999px;padding:2px 11px;text-decoration:none;color:var(--tx);font-weight:600}#tp .tpc b{color:#d6264f;margin-left:3px}
-.vz{padding-top:26px}.vw{position:relative;width:70%;max-width:52px;display:flex;transition:transform .25s,filter .25s}
+.vz{padding-top:8px}.vw{position:relative;width:70%;max-width:52px;display:flex;transition:transform .25s,filter .25s}
 .vb{flex:1;width:auto!important;max-width:none!important}
 .vc:hover .vw{transform:translateY(-5px);filter:drop-shadow(0 8px 8px rgba(106,93,230,.28))}
 .tr{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);line-height:1;margin-bottom:-2px}
@@ -121,9 +121,9 @@ header{overflow:hidden;padding-bottom:24px!important}header>div,header>.bar{posi
 .an .dc svg g{transform-origin:50px 50px;animation:spin .9s cubic-bezier(.2,.8,.2,1) both}
 .sw{position:relative;display:block;width:58px;height:26px;border-radius:999px;background:linear-gradient(90deg,#8fd3ff,#ffe9a8);transition:background .4s}
 .sw b{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;transition:transform .4s cubic-bezier(.3,1.4,.5,1);box-shadow:0 1px 4px rgba(0,0,0,.3)}
-.sw b:after{content:"☀️"}
+.sw b{background:#ffc83d}
 :root[data-theme=dark] .sw{background:linear-gradient(90deg,#2a2a66,#14143a)}
-:root[data-theme=dark] .sw b{transform:translateX(32px)}:root[data-theme=dark] .sw b:after{content:"🌙"}
+:root[data-theme=dark] .sw b{transform:translateX(32px)}:root[data-theme=dark] .sw b{background:#e9e9ff;box-shadow:inset -6px -2px 0 #8c8cc8}
 #tg{padding:3px 5px}.btn:disabled{opacity:.6;cursor:wait}
 #tip{position:fixed;z-index:30;pointer-events:none;background:var(--tx);color:var(--card);padding:6px 11px;border-radius:9px;font-size:13px;line-height:1.45;white-space:pre-line;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .12s}#tip.on{opacity:1}
 .cf{position:fixed;top:90px;z-index:40;pointer-events:none;font-size:24px;animation:fall 1.9s ease-in forwards}
@@ -161,25 +161,25 @@ body.pm .k .n{font-size:44px}body.pm .dc .lb,body.pm .dr .lb{font-size:17px}body
  #src{display:none}
 }
 </style></head><body>
-<header><div><h1>🌱 สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้ 🛣️</h1>
+<header><div><h1>สถานะคำขออนุญาตใช้ประโยชน์พื้นที่ป่าไม้ </h1>
 <p id="sm">สรุปการส่งคำขอรายสำนักทางหลวง (สทล.) และแขวงทางหลวง แยกตามประเภทพื้นที่ป่า</p></div>
 <div class="bar">
-<label class="sr" title="ค้นหาแขวงทางหลวง"><span>🔍</span><input type="search" id="q" placeholder="ค้นหาแขวงทางหลวง..."></label>
+<label class="sr" title="ค้นหาแขวงทางหลวง"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="ค้นหาแขวงทางหลวง..."></label>
 <button class="btn" id="rs">ล้างตัวกรอง</button>
-<button class="btn" id="pm">🎬 โหมดนำเสนอ</button>
-<button class="btn" id="sn">📸 บันทึกภาพ</button>
+<button class="btn" id="pm">โหมดนำเสนอ</button>
+<button class="btn" id="sn">บันทึกภาพ</button>
 <button class="btn" id="tg" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมด"><span class="sw"><b></b></span></button>
 <span id="src" style="font-size:12px;opacity:.75"></span></div>
-<svg class="sky" viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 30V17L80 5L150 15L240 2L330 16L430 6L520 18L640 3L740 16L850 7L950 18L1060 5L1200 16V30Z" fill="rgba(43,43,69,.10)"/><path d="M0 30V22L120 12L210 21L330 10L460 22L600 11L720 21L880 10L1000 22L1120 12L1200 20V30Z" fill="rgba(43,43,69,.13)"/><rect y="22" width="1200" height="8" fill="rgba(35,35,60,.55)"/><line x1="0" y1="26" x2="1200" y2="26" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" class="rd"/></svg><span class="truck">🚚</span></header>
+<svg class="sky" viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 30V17L80 5L150 15L240 2L330 16L430 6L520 18L640 3L740 16L850 7L950 18L1060 5L1200 16V30Z" fill="rgba(43,43,69,.10)"/><path d="M0 30V22L120 12L210 21L330 10L460 22L600 11L720 21L880 10L1000 22L1120 12L1200 20V30Z" fill="rgba(43,43,69,.13)"/><rect y="22" width="1200" height="8" fill="rgba(35,35,60,.55)"/><line x1="0" y1="26" x2="1200" y2="26" stroke="#fff" stroke-opacity=".85" stroke-width="1.6" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" class="rd"/></svg></header>
 <main>
 <div class="kpis" id="kp"></div>
-<div class="lg"><div id="tp"></div><div class="lgs"><b>สีร่วมทุกกราฟ:</b><span style="--c:var(--ok)">✅ ครบถ้วน</span><span style="--c:var(--no)">⏳ ยังไม่ยื่น</span><span style="--c:var(--pt)">✏️ แก้ไข</span></div></div>
+<div class="lg"><div id="tp"></div><div class="lgs"><b>สีร่วมทุกกราฟ:</b><span style="--c:var(--ok)">ครบถ้วน</span><span style="--c:var(--no)">ยังไม่ยื่น</span><span style="--c:var(--pt)">แก้ไข</span></div></div>
 <div class="grid">
- <div class="card"><h2>🌲 แยกตามประเภทป่า <small>(คลิกชื่อ=กรอง · คลิกวง=ดูรายละเอียด)</small></h2>
+ <div class="card"><h2>แยกตามประเภทป่า <small>(คลิกชื่อ=กรอง · คลิกวง=ดูรายละเอียด)</small></h2>
   <div id="ty"></div></div>
  <div class="right">
-  <div class="card hero"><h2 class="hl">🛣️ ภาพรวมรายสำนักทางหลวง <small>(คลิกเพื่อเลือก สทล. · แสดงรายแขวงด้านล่าง)</small></h2><div class="vp" id="rg"></div></div>
-  <div class="card"><div class="tb"><h2>🚧 รายแขวงทางหลวง</h2><span class="chip" id="rc"></span><span id="cn" style="color:var(--mu);font-size:13.5px"></span>
+  <div class="card hero"><h2 class="hl">ภาพรวมรายสำนักทางหลวง <small>(คลิกเพื่อเลือก สทล. · แสดงรายแขวงด้านล่าง)</small></h2><div class="vp" id="rg"></div></div>
+  <div class="card"><div class="tb"><h2>รายแขวงทางหลวง</h2><span class="chip" id="rc"></span><span id="cn" style="color:var(--mu);font-size:13.5px"></span>
    <select id="so" title="เรียงลำดับ"><option value="d">เรียงตามชื่อแขวง</option><option value="pd">% ครบ มาก → น้อย</option><option value="pa">% ครบ น้อย → มาก</option><option value="nb">ยังไม่ยื่นมากสุด</option><option value="tt">จำนวนคำขอมากสุด</option></select></div>
    <div class="dl" id="dl"></div></div>
  </div>
@@ -188,7 +188,7 @@ body.pm .k .n{font-size:44px}body.pm .dc .lb,body.pm .dr .lb{font-size:17px}body
 <div class="md" id="md"><div class="mb" id="mb"></div></div>
 <script>
 const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.17/1'],['ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ทช.84/1'],['ป่าชายเลน','ทช.84/1'],['ป่าไม้ตามมาตรา 4(1)','ป.84-1'],['ป่าไม้ถาวร','ป.84-1'],['พื้นที่กรมอุทยานแห่งชาติ สัตว์ป่าและพันธุ์พืช','กรมอุทยานฯ']];
-let D=[],AG={},AGA={},DET={},X={},AN=true,FIRED=false,PM=null;const TI=['🌲','🌿','🌴','🌳','🪵','🏞️'];
+let D=[],AG={},AGA={},DET={},X={},AN=true,FIRED=false,PM=null;const TI=['','','','','',''];
 const $=s=>document.getElementById(s),S={r:'',t:'',q:'',so:'d'};
 const sum=r=>{let a=[0,0,0];r.v.forEach((x,i)=>{if(S.t===''||+S.t===i)for(let j=0;j<3;j++)a[j]+=x[j]});return a};
 const tot=a=>a[0]+a[1]+a[2],pc=a=>tot(a)?Math.round(a[0]*100/tot(a)):0;
@@ -202,32 +202,32 @@ function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
  const rows=D.filter(r=>!S.r||r.r===S.r);
  const A=[0,0,0];rows.forEach(r=>sum(r).forEach((x,j)=>A[j]+=x));const t=tot(A);
  const ring=p=>`<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--bd)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="var(--ok)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} ${100-p}" transform="rotate(-90 32 32)"/><text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="currentColor">${p}%</text></svg>`;
- const kp=[['📋 คำขอทั้งหมด',t,'ทางหลวง × จังหวัด × ประเภทป่า','var(--ac)'],['✅ คำขอครบถ้วน',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['⏳ ยังไม่ยื่นคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)'],['✏️ แก้ไขคำขอ',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)']];
+ const kp=[['คำขอทั้งหมด',t,'ทางหลวง × จังหวัด × ประเภทป่า','var(--ac)'],['คำขอครบถ้วน',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ยังไม่ยื่นคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)'],['แก้ไขคำขอ',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)']];
  $('kp').innerHTML=kp.map((k,i)=>`<div class="card k" style="--c:${k[3]};animation-delay:${i*.09}s"><div class="l">${k[0]}</div><div class="n" data-v="${k[1]}">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div>${i===1?ring(pc(A)):''}</div>`).join('');cu();if(!FIRED&&t&&pc(A)>=80){FIRED=true;burst()}
  const dn=(a,nm)=>{const T0=tot(a);if(!T0)return '<circle cx="50" cy="50" r="38" fill="none" stroke="var(--bd)" stroke-width="16"/>';let o=0;
   return [[0,'var(--ok)'],[1,'var(--no)'],[2,'var(--pt)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
    const s=`<circle data-s="${j}" data-tip="${nm}
-${['✅ ครบถ้วน','⏳ ยังไม่ยื่น','✏️ แก้ไข'][j]} ${a[j]} คำขอ" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
+${['ครบถ้วน','ยังไม่ยื่น','แก้ไข'][j]} ${a[j]} คำขอ" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
  $('ty').innerHTML=T.map((x,i)=>{const a=[0,0,0];rows.forEach(r=>r.v[i].forEach((y,j)=>a[j]+=y));const q=tot(a);
-  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a,x[0])}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${TI[i]} ${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบถ้วน ${a[0]} · ยังไม่ยื่น ${a[1]} · แก้ไข ${a[2]}</div></div></div>`}).join('');
+  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a,x[0])}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบถ้วน ${a[0]} · ยังไม่ยื่น ${a[1]} · แก้ไข ${a[2]}</div></div></div>`}).join('');
  /* แท่งแนวตั้งรายสทล. : แสดงชื่อเต็ม เช่น สทล.01 ; คลิก = เลือก สทล. (ไม่เปิดรายละเอียด) */
  const rg=[...new Set(D.map(r=>r.r))];
  const RS=rg.map(g=>{const a=[0,0,0];D.filter(r=>r.r===g).forEach(r=>sum(r).forEach((y,j)=>a[j]+=y));return{g,a,t:tot(a)}});
  const mx=Math.max(1,...RS.map(x=>x.t));
- const tree=p=>{const[e,z]=p>=75?['🌳',32]:p>=40?['🌲',26]:p>=10?['🌱',21]:['🍂',18];return `<span class="tr" style="font-size:${z}px;filter:saturate(${(.3+p/100).toFixed(2)})">${e}</span>`};
+ const tree=()=>'';
  {const V=RS.filter(x=>x.t);if(V.length){const bs=V.reduce((a,b)=>pc(b.a)>pc(a.a)?b:a),ws=V.reduce((a,b)=>b.a[1]>a.a[1]?b:a),AA=[0,0,0];V.forEach(x=>x.a.forEach((y,j)=>AA[j]+=y));
-  $('sm').textContent=`🏆 ${bs.g.replace(/\s+/g,'')} ยื่นครบถ้วนสูงสุด ${pc(bs.a)}% · 🚨 ${ws.g.replace(/\s+/g,'')} ยังไม่ยื่นมากสุด ${ws.a[1]} คำขอ · 📊 ภาพรวมครบถ้วน ${pc(AA)}%`}}
+  $('sm').textContent=`${bs.g.replace(/\s+/g,'')} ยื่นครบถ้วนสูงสุด ${pc(bs.a)}% · ${ws.g.replace(/\s+/g,'')} ยังไม่ยื่นมากสุด ${ws.a[1]} คำขอ · ภาพรวมครบถ้วน ${pc(AA)}%`}}
  $('rg').innerHTML=`<div class="vi" style="grid-template-columns:repeat(${Math.max(1,RS.length)},minmax(46px,1fr));min-width:${RS.length*50}px">`+RS.map(x=>{const t=x.t||1;
   return `<div class="vc ${S.r===x.g?'sel':''}" data-r="${x.g}" title="${x.g.replace(/\s+/g,'')}
 ${x.t} คำขอ · ครบถ้วน ${pc(x.a)}%
-✅ ${x.a[0]}   ⏳ ${x.a[1]}   ✏️ ${x.a[2]}"><div class="vn">${x.t}</div><div class="vz"><div class="vw" style="height:${x.t*100/mx}%">${x.t?tree(pc(x.a)):''}<div class="vb"><i class="a" style="height:${x.a[0]*100/t}%" title="คำขอครบถ้วน ${x.a[0]}"></i><i class="b" style="height:${x.a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${x.a[1]}"></i><i class="p" style="height:${x.a[2]*100/t}%" title="แก้ไขคำขอ ${x.a[2]}"></i></div></div></div><div class="vl"><span class="pf">สทล.</span><b>${x.g.replace(/\s+/g,'').replace(/^สทล\./,'')}</b></div></div>`}).join('')+'</div>';
+${x.a[0]}   ${x.a[1]}   ${x.a[2]}"><div class="vn">${x.t}</div><div class="vz"><div class="vw" style="height:${x.t*100/mx}%">${x.t?tree(pc(x.a)):''}<div class="vb"><i class="a" style="height:${x.a[0]*100/t}%" title="คำขอครบถ้วน ${x.a[0]}"></i><i class="b" style="height:${x.a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${x.a[1]}"></i><i class="p" style="height:${x.a[2]*100/t}%" title="แก้ไขคำขอ ${x.a[2]}"></i></div></div></div><div class="vl"><span class="pf">สทล.</span><b>${x.g.replace(/\s+/g,'').replace(/^สทล\./,'')}</b></div></div>`}).join('')+'</div>';
  /* รายแขวง */
  let L=rows.filter(r=>!S.q||r.d.includes(S.q)).map(r=>{const a=sum(r);return{r:r.r,d:r.d,a:a[0],b:a[1],c:a[2],t:tot(a),p:pc(a),A:a}}).filter(x=>x.t>0);
  L.sort(SO[S.so]||SO.d);
  const mt=Math.max(1,...L.map(x=>x.t));
  $('rc').textContent=S.r||'ทุก สทล.';$('cn').textContent='('+L.length+' แขวง)';
- const T5=L.filter(x=>x.b>0).sort((p,q)=>q.b-p.b).slice(0,5);$('tp').innerHTML=T5.length?'🚨 เร่งยื่น: '+T5.map(x=>`<a class="tpc" data-det="${x.d}" style="cursor:pointer">${x.d}<b>${x.b}</b></a>`).join(''):'🎉 ไม่มีรายการค้างยื่น';
- $('dl').innerHTML=L.length?L.map(x=>`<div class="dr" style="background:linear-gradient(90deg,color-mix(in srgb,var(--no) ${Math.round((x.b+x.c)*30/x.t)}%,transparent),transparent 70%)"><div class="lb"><a class="lk" data-det="${x.d}">${x.p===100?'🏆 ':x.p===0?'🚨 ':''}${x.d}</a></div><div class="hb"><div style="width:${x.t*100/mt}%;min-width:8px">${sb(x.A,'d:'+x.r+'|'+x.d)}</div></div><div class="tn">${x.t}</div><div class="pc">${x.p}%</div></div>`).join(''):'<p class="em">ไม่พบข้อมูล</p>'}
+ const T5=L.filter(x=>x.b>0).sort((p,q)=>q.b-p.b).slice(0,5);$('tp').innerHTML=T5.length?'เร่งยื่น: '+T5.map(x=>`<a class="tpc" data-det="${x.d}" style="cursor:pointer">${x.d}<b>${x.b}</b></a>`).join(''):'ไม่มีรายการค้างยื่น';
+ $('dl').innerHTML=L.length?L.map(x=>`<div class="dr" style="background:linear-gradient(90deg,color-mix(in srgb,var(--no) ${Math.round((x.b+x.c)*30/x.t)}%,transparent),transparent 70%)"><div class="lb"><a class="lk" data-det="${x.d}">${x.d}</a></div><div class="hb"><div style="width:${x.t*100/mt}%;min-width:8px">${sb(x.A,'d:'+x.r+'|'+x.d)}</div></div><div class="tn">${x.t}</div><div class="pc">${x.p}%</div></div>`).join(''):'<p class="em">ไม่พบข้อมูล</p>'}
 document.addEventListener('click',e=>{
  const dl=e.target.closest('[data-det]');if(dl){openDet(dl.dataset.det,dl.dataset.dt||S.t);return}
  if(e.target.closest('.md')){if(e.target.classList.contains('md')||e.target.classList.contains('x'))$('md').classList.remove('on');return}
@@ -246,15 +246,15 @@ document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.cl
  if(el.hasAttribute('title')){el.dataset.tip=el.getAttribute('title');el.removeAttribute('title')}tip.textContent=el.dataset.tip;tip.classList.add('on')});
 document.addEventListener('mousemove',e=>{if(!tip.classList.contains('on'))return;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'});
 document.addEventListener('mouseleave',()=>tip.classList.remove('on'));
-function burst(){for(let i=0;i<22;i++){const c=document.createElement('span');c.className='cf';c.textContent=['🎉','✨','🌿','🍃','⭐'][i%5];c.style.left=(25+Math.random()*50)+'vw';c.style.animationDelay=(Math.random()*.5)+'s';c.style.fontSize=(18+Math.random()*14)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),2800)}}
-function togglePM(){const b=$('pm');if(PM){clearInterval(PM);PM=null;document.body.classList.remove('pm');b.textContent='🎬 โหมดนำเสนอ';if(document.fullscreenElement)document.exitFullscreen();return}
- if(!D.length)return;const seq=['',...new Set(D.map(r=>r.r))];let i=0;document.body.classList.add('pm');b.textContent='⏹ หยุดนำเสนอ';
+function burst(){for(let i=0;i<22;i++){const c=document.createElement('span');c.className='cf';c.style.background=['#55d9a6','#ff7c9c','#ffc84a','#6a5de6','#8fd3ff'][i%5];c.style.width='9px';c.style.height='14px';c.style.borderRadius='2px';c.style.left=(25+Math.random()*50)+'vw';c.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2800)}}
+function togglePM(){const b=$('pm');if(PM){clearInterval(PM);PM=null;document.body.classList.remove('pm');b.textContent='โหมดนำเสนอ';if(document.fullscreenElement)document.exitFullscreen();return}
+ if(!D.length)return;const seq=['',...new Set(D.map(r=>r.r))];let i=0;document.body.classList.add('pm');b.textContent='หยุดนำเสนอ';
  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
  const step=()=>{if($('md').classList.contains('on'))return;S.r=seq[i++%seq.length];S.t='';render()};step();PM=setInterval(step,6000)}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&PM)togglePM()});
 $('pm').onclick=togglePM;$('sn').onclick=()=>snap();
 let H2=null;const loadH=()=>H2||(H2=new Promise((ok,no)=>{if(window.html2canvas)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=()=>{H2=null;no(new Error('load'))};document.head.appendChild(s)}));
-async function snap(){const b=$('sn'),t0=b.textContent;b.disabled=true;b.textContent='⏳ กำลังสร้างภาพ...';tip.classList.remove('on');
+async function snap(){const b=$('sn'),t0=b.textContent;b.disabled=true;b.textContent='กำลังสร้างภาพ...';tip.classList.remove('on');
  try{await loadH();const sz=[...document.querySelectorAll('.dc svg')].map(e=>e.getBoundingClientRect().width),cs=getComputedStyle(document.documentElement),card=cs.getPropertyValue('--card');
   const cv=await html2canvas(document.body,{scale:2,backgroundColor:getComputedStyle(document.body).backgroundColor,windowWidth:innerWidth,windowHeight:innerHeight,onclone:d=>{d.querySelectorAll('.dc svg').forEach((e,i)=>{e.style.width=e.style.height=sz[i]+'px'});d.querySelectorAll('.k,.chip,.vc.sel,.dc.sel,.dr,#tp .tpc').forEach(e=>{e.style.background=card})}});
   const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='dashboard_'+new Date().toISOString().slice(0,10)+'.png';document.body.appendChild(a);a.click();a.remove()}
@@ -309,7 +309,7 @@ function setV(v){X.v=v;drawDet()}
 function detF(){X.t=$('dft').value;X.s=$('dfs').value;drawDet()}
 function drawDet(){const d=X.d,reg=(D.find(r=>r.d===d)||{}).r||'';
  $('mb').className='mb form';
- $('mb').innerHTML=`<button class="x">×</button><h3>${d}</h3><div class="sub">${reg}</div><div class="tabs"><button class="${X.v==='f'?'on':''}" onclick="setV('f')">สรุปตามแบบฟอร์ม</button><button class="${X.v==='d'?'on':''}" onclick="setV('d')">รายละเอียดรายพื้นที่</button><button class="xb" id="xb" onclick="exportX()">⬇ Export Excel</button></div>${X.v==='f'?formT(d):listT(d)}`}
+ $('mb').innerHTML=`<button class="x">×</button><h3>${d}</h3><div class="sub">${reg}</div><div class="tabs"><button class="${X.v==='f'?'on':''}" onclick="setV('f')">สรุปตามแบบฟอร์ม</button><button class="${X.v==='d'?'on':''}" onclick="setV('d')">รายละเอียดรายพื้นที่</button><button class="xb" id="xb" onclick="exportX()">Export Excel</button></div>${X.v==='f'?formT(d):listT(d)}`}
 const GO=[3,4,0,1,2,5],NOAG='(ไม่ระบุหน่วยงาน)';
 const agRank=a=>a===NOAG?9:/^สจป/.test(a)?0:/^สบอ/.test(a)?1:/^กรมป่าไม้/.test(a)?2:3;
 const agCmp=(p,q)=>{const rp=agRank(p),rq=agRank(q);if(rp!==rq)return rp-rq;const np=+(p.match(/\d+/)||[0])[0],nq=+(q.match(/\d+/)||[0])[0];if(np!==nq)return np-nq;const bp=/สาขา/.test(p)?1:0,bq=/สาขา/.test(q)?1:0;return bp-bq||p.localeCompare(q,'th')};
@@ -360,7 +360,7 @@ function listT(d){const all=DET[d]||[],z='<span class="z">-</span>',f0=v=>v===''
  const L=listRows(d),SS=[...new Set(all.map(x=>x.st))];let h='',cur='',pv0='';
  L.forEach(x=>{const rk=x.r+'|'+x.rn;if(rk!==cur){if(cur)h+='</tbody></table>';cur=rk;pv0='';h+=`<h4>ทางหลวงหมายเลข ${x.r} <small>${x.rn}</small></h4><table class="dt"><thead><tr><th>จังหวัด</th><th>ประเภทป่า / พื้นที่</th><th>กม.เข้าป่า</th><th>กม.ออกป่า</th><th>พิกัดเริ่ม (E, N)</th><th>พิกัดสิ้นสุด (E, N)</th><th>ยื่นหน่วยงาน</th><th>แบบ</th><th>สถานะ</th></tr></thead><tbody>`}
   const nw=pv0&&pv0!==x.pv;pv0=x.pv;
-  h+=`<tr class="${nw?'pn':''}"><td>${x.pv}</td><td>${GN[x.g]}<small> ${x.a}</small></td><td>${km(x.os)||z}</td><td>${km(x.oe)||z}</td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${{[OK]:'✅ ',[NO]:'⏳ '}[x.st]||''}${x.st||'-'}</span></td></tr>`});
+  h+=`<tr class="${nw?'pn':''}"><td>${x.pv}</td><td>${GN[x.g]}<small> ${x.a}</small></td><td>${km(x.os)||z}</td><td>${km(x.oe)||z}</td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${{[OK]:'',[NO]:''}[x.st]||''}${x.st||'-'}</span></td></tr>`});
  if(cur)h+='</tbody></table>';
  return `<div class="tb2"><select id="dft" onchange="detF()"><option value="">ทุกประเภทป่า</option>${GN.map((t,i)=>`<option value="${i}"${String(X.t)===String(i)?' selected':''}>${t}</option>`).join('')}</select><select id="dfs" onchange="detF()"><option value="">ทุกสถานะ</option>${SS.map(s=>`<option${X.s===s?' selected':''}>${s}</option>`).join('')}</select><span class="sub" style="margin:0">${L.length} รายการ · กม. = กม.+เมตร (จาก o_km_start / o_km_end) · พิกัดเป็น UTM (เมตร)</span></div><div style="overflow:auto">${h||'<p>ไม่มีรายการ</p>'}</div>`}
 

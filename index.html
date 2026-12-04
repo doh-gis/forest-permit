@@ -323,7 +323,8 @@ function formModel(d){const a=AG[d]||{},b=AGA[d]||{};
   parkGroups.get(group).add(x.parkType);
   const request=[x.r,x.pv,x.ag||NOAG].join('\t');
   if(!parkByRequest.has(request))parkByRequest.set(request,new Set());
-  parkByRequest.get(request).add(x.parkType)}
+  const office=d===WIANG_SA?WIANG_SA_PARK_OFFICES.get(x.r+'\t'+x.parkType):null;
+  parkByRequest.get(request).add(office||x.parkType)}
  const st={};ks.forEach(k=>{const pv=k.split('\t')[1],m=b[k]||{};for(const ag in m)m[ag].forEach((x,g)=>{if(x[0]>0)(st[ag+'\t'+pv]=st[ag+'\t'+pv]||new Set()).add(g)})});
  const grp=Object.keys(st).map(k=>{const[ag,pv]=k.split('\t');return{ag,pv,types:GO.filter(g=>st[k].has(g))}}).sort((p,q)=>agCmp(p.ag,q.ag)||p.pv.localeCompare(q.pv,'th')),cols=[];
  grp.forEach(({ag,pv,types})=>types.forEach(g=>{
@@ -331,7 +332,7 @@ function formModel(d){const a=AG[d]||{},b=AGA[d]||{};
   if(g===5&&parkTypes){PARK_TYPES.filter(t=>parkTypes.has(t)).forEach(parkType=>cols.push({ag,pv,g,parkType}));return}
   cols.push({ag,pv,g})}));
  const routes=[...new Set(ks.map(k=>k.split('\t')[0]))];
- const TL=[0,0,0,0],TR=cols.map(()=>[0,0,0]),TY=T.map(()=>[0,0,0]),rows=[],need=new Map();let gap=0;
+ const TL=[0,0,0,0],TR=cols.map(()=>[0,0,0]),TY=T.map(()=>[0,0,0]),rows=[],need=SUMMARY_DEPARTMENTS.map(()=>new Map());let gap=0;
  routes.forEach(r=>{const q=[0,0,0,0];
   ks.filter(k=>k.split('\t')[0]===r).forEach(k=>{
    a[k].forEach((x,g)=>{if(x[1]+x[2]>0){const s=x[2]===0?0:x[1]===0?1:2;q[0]++;q[s+1]++;TY[g][s]++;if(s===2)gap+=x[2]}});
@@ -339,31 +340,46 @@ function formModel(d){const a=AG[d]||{},b=AGA[d]||{};
     if(!x[2])return;
     const parkTypes=g===5?parkByRequest.get(k+'\t'+ag):null;
     const type=parkTypes?[...parkTypes].sort((p,q)=>p.localeCompare(q,'th')).join(' / '):SUMMARY_TYPES[g];
-    if(!need.has(ag))need.set(ag,new Map());
-    const counts=need.get(ag);counts.set(type,(counts.get(type)||0)+1)})});
+    const dept=need[g===5?2:g===2?1:0];
+    if(!dept.has(ag))dept.set(ag,new Map());
+    const counts=dept.get(ag);counts.set(type,(counts.get(type)||0)+1)})});
   q.forEach((y,j)=>TL[j]+=y);
   const c=cols.map(({ag,pv,g,parkType},j)=>{const count=parkCounts.get([r,ag,pv,parkType].join('\t'))||0;
    const x=parkType?[count,0,count]:(((b[r+'\t'+pv]||{})[ag])||[])[g]||[0,0,0];TR[j][0]+=x[0];TR[j][1]+=x[1];TR[j][2]+=x[2];
    let cl=['fz','fz','fz'];if(x[0]&&x[1]+x[2]>0){const y=x[2]===0?'fa':x[1]===0?'fb':'fp';cl=[y,y,y]}
    return{v:[x[0],x[1],x[2]],cl}});
   rows.push({r,q,c})});
- const NA=[...need].sort(([p],[q])=>agCmp(p,q));
- return{cols,grp,rows,routes,TL,TR,TY,gap,NA}}
+ return{cols,grp,rows,routes,TL,TR,TY,gap,need}}
 const grpOf=cols=>{const G=[];cols.forEach((c,i)=>{const L=G[G.length-1];if(L&&L.ag===c.ag&&L.pv===c.pv)L.n++;else G.push({ag:c.ag,pv:c.pv,n:1,i})});return G};
 /* สรุปสำหรับหัวหน้า (แสดงด้านบนของหน้าต่างรายแขวง) */
+const SUMMARY_DEPARTMENTS=['กรมป่าไม้','กรมทรัพยากรทางทะเลและชายฝั่ง','กรมอุทยานแห่งชาติสัตว์ป่าและพันธุ์พืช'];
+const WIANG_SA='ขท.สุราษฎร์ธานีที่ 3 (เวียงสระ)';
+// ชื่อสำนักงานจากตัวอย่าง เวียงสระ: CSV ระบุเพียง สบอ. และประเภทพื้นที่
+const WIANG_SA_PARK_OFFICES=new Map([
+ ['44\tเขตห้ามล่าสัตว์ป่า','สำนักงานเขตห้ามล่าสัตว์ป่าหนองทุ่งทอง'],
+ ['4229\tอุทยานแห่งชาติ','ที่ทำการอุทยานแห่งชาติใต้ร่มเย็น']]);
 const SUMMARY_TYPES=['ป่าสงวน','ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ป่าชายเลน','ป่า84','ป่าถาวร','พื้นที่กรมอุทยานฯ'];
-const SUMMARY_ORDER=[...SUMMARY_TYPES,...PARK_TYPES.slice().sort((p,q)=>p.localeCompare(q,'th'))];
+const SUMMARY_ORDER=[...SUMMARY_TYPES,...WIANG_SA_PARK_OFFICES.values(),...PARK_TYPES.slice().sort((p,q)=>p.localeCompare(q,'th'))];
 const summaryRank=t=>{const index=SUMMARY_ORDER.indexOf(t);return index<0?SUMMARY_ORDER.length:index};
 const htmlText=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
 function execT(d,M){const[t,ok,no,pa]=M.TL,add=no+pa;
  const items=[`มีสายทาง ${DISTRICT_ROUTES.get(d)?.size??M.routes.length} สายทาง`,
   `ต้องยื่น ${t} คำขอ ยื่นแล้ว ${ok} คำขอ`,
   `ต้องยื่นเพิ่ม ${add}${add?' โดยยื่นที่':''}`];
- const ag=M.NA.map(([agency,counts])=>{
-  const types=[...counts].sort(([p],[q])=>summaryRank(p)-summaryRank(q)||p.localeCompare(q,'th'));
-  const total=types.reduce((sum,[,n])=>sum+n,0),name=agency.replace(/^สจป\.ที่\s*(?=\d)/,'สจป.');
-  return `${name} ${total} คำขอ คือ ${types.map(([type,n])=>`${type} ${n} คำขอ`).join(', ')}`});
- return{h:d,items,ag}}
+ const sections=SUMMARY_DEPARTMENTS.map((heading,i)=>{
+  const lines=[...M.need[i]].sort(([p],[q])=>agCmp(p,q)).flatMap(([agency,counts])=>{
+   const types=[...counts].sort(([p],[q])=>summaryRank(p)-summaryRank(q)||p.localeCompare(q,'th'));
+   const total=types.reduce((sum,[,n])=>sum+n,0);
+   const name=i===1&&d===WIANG_SA?'สทช. 4 (สุราษฎร์ธานี)':agency.replace(/^สจป\.ที่\s*(?=\d)/,'สจป.');
+   if(i===2)return types.map(([type,n])=>{
+    const namedOffice=[...WIANG_SA_PARK_OFFICES.values()].some(office=>type.includes(office));
+    return `${namedOffice?'':name+' · '}${type} ${n} คำขอ`});
+   return [`${name} ${total} คำขอ คือ ${types.map(([type,n])=>`${type} ${n} คำขอ`).join(', ')}`]});
+  const hasOverlap=M.cols.some(c=>(c.g===5?2:c.g===2?1:0)===i);
+  const office=i===1&&d===WIANG_SA?'สทช. 4 (สุราษฎร์ธานี) ':'';
+  const note=lines.length?'':hasOverlap?'– ไม่มีคำขอที่ต้องยื่นเพิ่ม –':'– ไม่มีพื้นที่ซ้อนทับ –';
+  return{heading,lines,note,office}});
+ return{h:d,items,sections}}
 function formT(d){const M=formModel(d);if(!M)return '<p>ไม่มีข้อมูล</p>';const{cols,rows,TL,TR}=M,v=x=>x?x:'-',NC=cols.length,G=grpOf(cols),as=new Set(G.map(g=>g.i));
  const cg=i=>as.has(i)?' ga':' g';let h='';
  rows.forEach(R=>{h+=`<tr><td><b>${R.r}</b></td><td>${v(R.q[0])}</td><td class="${R.q[1]?'fa':''}">${v(R.q[1])}</td><td class="${R.q[2]?'fb':''}">${v(R.q[2])}</td><td class="${R.q[3]?'fp':''}">${v(R.q[3])}</td><td class="gp"></td>`+R.c.map((c,j)=>c.v.map((x,i)=>`<td class="${c.cl[i]}${i===0?cg(j):''}">${v(x)}</td>`).join('')).join('')+'</tr>'});
@@ -373,7 +389,7 @@ function formT(d){const M=formModel(d);if(!M)return '<p>ไม่มีข้อ
   +`<tr><th rowspan="2">ยังไม่ยื่น<br>คำขอ</th><th rowspan="2">แก้ไขคำขอที่ยื่นแล้ว<br><small>(ช่วงพื้นที่ซ้อนทับไม่ครบ)</small></th>${cols.map((c,i)=>`<th colspan="3" class="${as.has(i)?'ga':'g'}">${areaType(c)}</th>`).join('')}</tr>`
   +`<tr>${cols.map((c,i)=>`<th class="${as.has(i)?'ga':'g'}">พื้นที่<br>ซ้อนทับ</th><th>ยื่น</th><th>ช่วงที่<br>ตกหล่น</th>`).join('')}</tr></thead>`;
  const W=70+96+84+80+120+8+NC*3*46,E=execT(d,M);
- const ex=`<div class="exe"><h4>${htmlText(E.h)}</h4><ul>${E.items.map(x=>`<li>${htmlText(x)}</li>`).join('')}</ul>${E.ag.length?`<div class="summary-agencies">${E.ag.map(y=>`<div>${htmlText(y)}</div>`).join('')}</div>`:''}</div>`;
+ const ex=`<div class="exe"><h4>${htmlText(E.h)}</h4><ul>${E.items.map(x=>`<li>${htmlText(x)}</li>`).join('')}</ul>${E.sections.map(({heading,lines,note,office})=>`<section class="summary-agencies"><h4>${heading}</h4>${lines.map(y=>`<div>${htmlText(y)}</div>`).join('')}${note?`<div>${office}<em>${note}</em></div>`:''}</section>`).join('')}</div>`;
  return `${ex}<div style="overflow:auto;margin-top:12px"><table class="ft" style="width:${W}px"><colgroup><col style="width:70px"><col style="width:96px"><col style="width:84px"><col style="width:80px"><col style="width:120px"><col style="width:8px">${cols.map(()=>'<col style="width:46px"><col style="width:46px"><col style="width:46px">').join('')}</colgroup>${hd}<tbody>${h}</tbody></table></div><p class="note">${NOTE}</p>`}
 function listRows(d){const all=DET[d]||[];
  return all.filter(x=>(X.t===''||x.g==X.t)&&(!X.s||x.st===X.s)).sort((a,b)=>(+a.r||0)-(+b.r||0)||a.pv.localeCompare(b.pv,'th')||a.g-b.g||(+a.os||+a.s||0)-(+b.os||+b.s||0))}
@@ -422,7 +438,9 @@ function xForm(wb,d,reg){const M=formModel(d),ws=wb.addWorksheet('สรุป�
  const E=execT(d,M),mc=Math.min(NC,18);let nr=TRW+2;
  const line=(t,o={})=>{const x=ws.getCell(nr,1);x.value=t;x.font={name:'Sarabun',size:o.size||10,bold:!!o.b,italic:!!o.i,color:o.c?{argb:o.c}:undefined};x.alignment={wrapText:true,vertical:'top',horizontal:'left'};ws.mergeCells(nr,1,nr,mc);ws.getRow(nr).height=o.h||(Math.ceil(t.length/(mc*9))*15+4);nr++};
  line(E.h,{b:1,size:11,h:24});E.items.forEach(t=>line('- '+t));
- if(E.ag.length){nr++;E.ag.forEach(t=>line(t))}
+ E.sections.forEach(({heading,lines,note,office})=>{
+  nr++;line(heading,{b:1,size:11});lines.forEach(t=>line(t));
+  if(note)line(office+note,{i:1})});
  nr++;
  line('หมายเหตุ: '+NOTE,{i:1,size:8,c:'FFA8A8BC',h:Math.ceil(NOTE.length/(mc*11))*12+4})}
 function xList(wb,d,reg){const ws=wb.addWorksheet('รายละเอียดรายพื้นที่'),L=listRows(d),NC=14,H0=3,f0=v=>v===''?'':Math.round(+v);

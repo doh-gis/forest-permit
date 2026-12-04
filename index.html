@@ -78,7 +78,10 @@ h2{margin:0 0 8px;font-size:15px;font-weight:600;flex:none}h2 small{color:var(--
 .ft th,.ft td{border:1px solid var(--ln);padding:4px 6px;text-align:center!important;white-space:normal;position:static;width:auto}
 .ft th{background:color-mix(in srgb,var(--ac) 14%,var(--card));font-weight:600}.ft th small{font-weight:400;color:var(--mu)}
 .ft td.pv{text-align:left!important;white-space:nowrap}
-.ft .g{border-left:2px solid var(--mu)}
+.exe{margin-top:12px;padding:10px 16px;border-left:5px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card));border-radius:10px;font-size:13px;line-height:1.7}
+.exe h4{margin:0 0 4px;font-size:14px}.exe p{margin:2px 0 4px;font-size:14.5px}.exe ul{margin:2px 0 0 18px;padding:0}
+.ft .ga{border-left:2.5px solid var(--tx)}
+.ft .g{border-left:1.5px solid var(--mu)}
 .ft tr.rs td{border-top:2px solid var(--mu)}
 .ft thead th[rowspan],.ft thead tr:last-child th{border-bottom:2.5px solid var(--tx)}
 .ft .gp{background:var(--bd);width:10px;padding:0;border-color:transparent}
@@ -137,12 +140,12 @@ h2{margin:0 0 8px;font-size:15px;font-weight:600;flex:none}h2 small{color:var(--
 <div class="kpis" id="kp"></div>
 <div class="grid">
  <div class="card"><h2>แยกตามประเภทป่า <small>(คลิกชื่อ=กรอง · คลิกวง=ดูรายละเอียด)</small></h2>
-  <div class="lg"><span style="--c:var(--ok)">ส่งครบ</span><span style="--c:var(--pt)">บางส่วน</span><span style="--c:var(--no)">ไม่ได้ส่ง</span></div>
+  <div class="lg"><span style="--c:var(--ok)">คำขอครบถ้วน</span><span style="--c:var(--no)">ยังไม่ยื่นคำขอ</span><span style="--c:var(--pt)">แก้ไขคำขอ</span></div>
   <div id="ty"></div></div>
  <div class="right">
   <div class="card"><h2>ภาพรวมรายสำนักทางหลวง <small>(คลิกเพื่อเลือก สทล. · คลิกแท่งสี=รายละเอียด)</small></h2><div class="vp" id="rg"></div></div>
   <div class="card"><div class="tb"><h2>รายแขวงทางหลวง</h2><span class="chip" id="rc"></span><span id="cn" style="color:var(--mu);font-size:12.5px"></span>
-   <select id="so" title="เรียงลำดับ"><option value="d">เรียงตามชื่อแขวง</option><option value="pd">% ครบ มาก → น้อย</option><option value="pa">% ครบ น้อย → มาก</option><option value="nb">ไม่ได้ส่งมากสุด</option><option value="tt">จำนวนคำขอมากสุด</option></select></div>
+   <select id="so" title="เรียงลำดับ"><option value="d">เรียงตามชื่อแขวง</option><option value="pd">% ครบ มาก → น้อย</option><option value="pa">% ครบ น้อย → มาก</option><option value="nb">ยังไม่ยื่นมากสุด</option><option value="tt">จำนวนคำขอมากสุด</option></select></div>
    <div class="dl" id="dl"></div></div>
  </div>
 </div>
@@ -150,11 +153,11 @@ h2{margin:0 0 8px;font-size:15px;font-weight:600;flex:none}h2 small{color:var(--
 <div class="md" id="md"><div class="mb" id="mb"></div></div>
 <script>
 const T=[['ป่าสงวนแห่งชาติ','ป.ส.17, ป.ส.17/1'],['ป่าชายเลนในเขตป่าสงวนแห่งชาติ','ทช.84/1'],['ป่าชายเลน','ทช.84/1'],['ป่าไม้ตามมาตรา 4(1)','ป.84-1'],['ป่าไม้ถาวร','ป.84-1']];
-let D=[],AG={},DET={},X={},AN=true;
+let D=[],AG={},AGA={},DET={},X={},AN=true;
 const $=s=>document.getElementById(s),S={r:'',t:'',q:'',so:'d'};
 const sum=r=>{let a=[0,0,0];r.v.forEach((x,i)=>{if(S.t===''||+S.t===i)for(let j=0;j<3;j++)a[j]+=x[j]});return a};
 const tot=a=>a[0]+a[1]+a[2],pc=a=>tot(a)?Math.round(a[0]*100/tot(a)):0;
-const sb=(a,sc)=>{const t=tot(a)||1;return `<div class="sb" data-sc="${sc}"><i class="a" data-s="0" style="width:${a[0]*100/t}%"></i><i class="p" data-s="2" style="width:${a[2]*100/t}%"></i><i class="b" data-s="1" style="width:${a[1]*100/t}%"></i></div>`};
+const sb=(a,sc)=>{const t=tot(a)||1;return `<div class="sb" data-sc="${sc}"><i class="a" data-s="0" style="width:${a[0]*100/t}%" title="คำขอครบถ้วน ${a[0]}"></i><i class="b" data-s="1" style="width:${a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${a[1]}"></i><i class="p" data-s="2" style="width:${a[2]*100/t}%" title="แก้ไขคำขอ ${a[2]}"></i></div>`};
 const n=x=>x?x.toLocaleString('th-TH'):'<span class="z">-</span>';
 const km=v=>{if(v===''||v==null||isNaN(+v))return '';const m=Math.round(+v);return Math.floor(m/1000)+'+'+String(m%1000).padStart(3,'0')};
 const SO={d:(x,y)=>x.r.localeCompare(y.r,'th')||x.d.localeCompare(y.d,'th')};
@@ -163,19 +166,19 @@ function init(){render()}
 function render(){const an=AN;AN=true;document.body.classList.toggle('an',an);
  const rows=D.filter(r=>!S.r||r.r===S.r);
  const A=[0,0,0];rows.forEach(r=>sum(r).forEach((x,j)=>A[j]+=x));const t=tot(A);
- const kp=[['คำขอทั้งหมด',t,'ทางหลวง × จังหวัด × ประเภทป่า','var(--ac)'],['ส่งคำขอครบ',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ส่งคำขอบางส่วน',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)'],['ไม่ได้ส่งคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)']];
+ const kp=[['คำขอทั้งหมด',t,'ทางหลวง × จังหวัด × ประเภทป่า','var(--ac)'],['คำขอครบถ้วน',A[0],pc(A)+'% ของทั้งหมด','var(--ok)'],['ยังไม่ยื่นคำขอ',A[1],(t?Math.round(A[1]*100/t):0)+'% ของทั้งหมด','var(--no)'],['แก้ไขคำขอ',A[2],(t?Math.round(A[2]*100/t):0)+'% ของทั้งหมด','var(--pt)']];
  $('kp').innerHTML=kp.map((k,i)=>`<div class="card k" style="--c:${k[3]};animation-delay:${i*.09}s"><div class="l">${k[0]}</div><div class="n" data-v="${k[1]}">${k[1].toLocaleString('th-TH')}</div><div class="s">${k[2]}</div></div>`).join('');cu();
  const dn=a=>{const T0=tot(a);if(!T0)return '<circle cx="50" cy="50" r="38" fill="none" stroke="var(--bd)" stroke-width="16"/>';let o=0;
-  return [[0,'var(--ok)'],[2,'var(--pt)'],[1,'var(--no)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
+  return [[0,'var(--ok)'],[1,'var(--no)'],[2,'var(--pt)']].map(([j,c])=>{const l=a[j]*100/T0;if(!l)return '';
    const s=`<circle data-s="${j}" cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16" pathLength="100" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return s}).join('')};
  $('ty').innerHTML=T.map((x,i)=>{const a=[0,0,0];rows.forEach(r=>r.v[i].forEach((y,j)=>a[j]+=y));const q=tot(a);
-  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a)}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบ ${a[0]} · บางส่วน ${a[2]} · ไม่ส่ง ${a[1]}</div></div></div>`}).join('');
+  return `<div class="dc ${S.t!==''&&S.t==i?'sel':''}"><div class="in"><svg viewBox="0 0 100 100"><g data-sc="t:${i}">${dn(a)}</g><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="currentColor">${q?pc(a)+'%':'–'}</text></svg><div class="lb" data-t="${i}">${x[0]}<small>${x[1]} · ${q} คำขอ</small></div><div class="ds">ครบถ้วน ${a[0]} · ยังไม่ยื่น ${a[1]} · แก้ไข ${a[2]}</div></div></div>`}).join('');
  /* แท่งแนวตั้งรายสทล. */
  const rg=[...new Set(D.map(r=>r.r))];
  const RS=rg.map(g=>{const a=[0,0,0];D.filter(r=>r.r===g).forEach(r=>sum(r).forEach((y,j)=>a[j]+=y));return{g,a,t:tot(a)}});
  const mx=Math.max(1,...RS.map(x=>x.t));
  $('rg').innerHTML=`<div class="vi" style="grid-template-columns:repeat(${Math.max(1,RS.length)},minmax(26px,1fr))">`+RS.map(x=>{const t=x.t||1;
-  return `<div class="vc ${S.r===x.g?'sel':''}" data-r="${x.g}" title="${x.g} · ${x.t} คำขอ · ครบ ${pc(x.a)}%"><div class="vn">${x.t}</div><div class="vz"><div class="vb" data-sc="r:${x.g}" style="height:${x.t*100/mx}%"><i class="a" data-s="0" style="height:${x.a[0]*100/t}%"></i><i class="p" data-s="2" style="height:${x.a[2]*100/t}%"></i><i class="b" data-s="1" style="height:${x.a[1]*100/t}%"></i></div></div><div class="vl">${x.g.replace(/^สทล\.\s*/,'')}</div></div>`}).join('')+'</div>';
+  return `<div class="vc ${S.r===x.g?'sel':''}" data-r="${x.g}" title="${x.g} · ${x.t} คำขอ · ครบ ${pc(x.a)}%"><div class="vn">${x.t}</div><div class="vz"><div class="vb" data-sc="r:${x.g}" style="height:${x.t*100/mx}%"><i class="a" data-s="0" style="height:${x.a[0]*100/t}%" title="คำขอครบถ้วน ${x.a[0]}"></i><i class="b" data-s="1" style="height:${x.a[1]*100/t}%" title="ยังไม่ยื่นคำขอ ${x.a[1]}"></i><i class="p" data-s="2" style="height:${x.a[2]*100/t}%" title="แก้ไขคำขอ ${x.a[2]}"></i></div></div><div class="vl">${x.g.replace(/^สทล\.\s*/,'')}</div></div>`}).join('')+'</div>';
  /* รายแขวง */
  let L=rows.filter(r=>!S.q||r.d.includes(S.q)).map(r=>{const a=sum(r);return{r:r.r,d:r.d,a:a[0],b:a[1],c:a[2],t:tot(a),p:pc(a),A:a}}).filter(x=>x.t>0);
  L.sort(SO[S.so]||SO.d);
@@ -196,13 +199,13 @@ function setTheme(m){document.documentElement.dataset.theme=m;$('tg').textConten
 $('tg').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 setTheme('light');
 function openD(sg){const par=sg.parentNode,s=+sg.dataset.s,i0=par.dataset.sc.indexOf(':'),k=par.dataset.sc.slice(0,i0),v=par.dataset.sc.slice(i0+1);
- const SN=['ส่งคำขอครบ','ไม่ได้ส่งคำขอ','ส่งคำขอบางส่วน'];let rows,title,sub='';
+ const SN=['คำขอครบถ้วน','ยังไม่ยื่นคำขอ','แก้ไขคำขอ'];let rows,title,sub='';
  if(k==='t'){const i=+v;title=T[i][0];sub='แยกรายแขวง'+(S.r?' ภายใน '+S.r:'');rows=D.filter(r=>!S.r||r.r===S.r).map(r=>({l:r.d,m:r.r,a:r.v[i]}))}
  else if(k==='r'){title=v;sub='แยกรายแขวง'+(S.t!==''?' เฉพาะ '+T[S.t][0]:' (ทุกประเภทป่า)');rows=D.filter(r=>r.r===v).map(r=>({l:r.d,m:'',a:sum(r)}))}
  else{const[g,d]=v.split('|');title=d;sub=g+' · แยกตามประเภทป่า';const r=D.find(x=>x.r===g&&x.d===d);rows=T.map((x,i)=>({l:x[0],m:x[1],a:r.v[i]}))}
  rows=rows.filter(x=>x.a[0]+x.a[1]+x.a[2]>0).sort((x,y)=>y.a[s]-x.a[s]);
  const A=[0,0,0];rows.forEach(x=>x.a.forEach((y,j)=>A[j]+=y));const c=j=>j===s?' class="h"':'';
- $('mb').className='mb';$('mb').innerHTML=`<button class="x">×</button><h3>${title}</h3><div class="sub">${sub} · เน้น: <b>${SN[s]}</b></div><div style="overflow:auto"><table><thead><tr><th>${k==='d'?'ประเภทป่า':'แขวง'}</th><th${c(0)}>ส่งครบ</th><th${c(2)}>บางส่วน</th><th${c(1)}>ไม่ได้ส่ง</th><th>รวม</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${k!=='d'?`<a class="lk" data-det="${x.l}" data-dt="${k==='t'?v:''}">${x.l}</a>`:x.l}${x.m?`<small style="color:var(--mu)"> · ${x.m}</small>`:''}</td><td${c(0)}>${n(x.a[0])}</td><td${c(2)}>${n(x.a[2])}</td><td${c(1)}>${n(x.a[1])}</td><td>${tot(x.a)}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวม</td><td>${A[0]}</td><td>${A[2]}</td><td>${A[1]}</td><td>${tot(A)}</td></tr></tfoot></table></div>`;
+ $('mb').className='mb';$('mb').innerHTML=`<button class="x">×</button><h3>${title}</h3><div class="sub">${sub} · เน้น: <b>${SN[s]}</b></div><div style="overflow:auto"><table><thead><tr><th>${k==='d'?'ประเภทป่า':'แขวง'}</th><th${c(0)}>ครบถ้วน</th><th${c(1)}>ยังไม่ยื่น</th><th${c(2)}>แก้ไข</th><th>รวม</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${k!=='d'?`<a class="lk" data-det="${x.l}" data-dt="${k==='t'?v:''}">${x.l}</a>`:x.l}${x.m?`<small style="color:var(--mu)"> · ${x.m}</small>`:''}</td><td${c(0)}>${n(x.a[0])}</td><td${c(1)}>${n(x.a[1])}</td><td${c(2)}>${n(x.a[2])}</td><td>${tot(x.a)}</td></tr>`).join('')}</tbody><tfoot><tr><td>รวม</td><td>${A[0]}</td><td>${A[1]}</td><td>${A[2]}</td><td>${tot(A)}</td></tr></tfoot></table></div>`;
  $('md').classList.add('on')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('md').classList.remove('on')});
 function cu(){document.querySelectorAll('.k .n').forEach(el=>{const v=+el.dataset.v;if(!document.body.classList.contains('an')){el.textContent=v.toLocaleString('th-TH');return}const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(v*(1-Math.pow(1-p,3))).toLocaleString('th-TH');if(p<1)requestAnimationFrame(f)};f(t0)})}
@@ -216,7 +219,7 @@ const gi=s=>s.startsWith('ป่าไม้ตามมาตรา 4(1)')?3:(O
 const GN=T.map(x=>x[0]).concat('พื้นที่กรมอุทยานแห่งชาติ สัตว์ป่าและพันธุ์พืช'),OK='คำขอครบถ้วน',NO='ยังไม่ยื่นคำขอ';
 const dec=b=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(_){return new TextDecoder('windows-874').decode(b)}};
 const setSrc=x=>{$('src').textContent=x};
-function fromCSV(s){const nm=x=>(x||'').trim(),AGG={},dt={},rg={};let I=null,cnt=0;
+function fromCSV(s){const nm=x=>(x||'').trim(),AGG={},AGB={},dt={},rg={};let I=null,cnt=0;
  if(s.charCodeAt(0)===0xFEFF)s=s.slice(1);
  parse(s,r=>{if(r.length<9)return;
   if(!I){const h=r.map(nm);I={};['route','route_name','km_start','csv_type','csv_name','Target_Agc','type','status','district_n','division_n','PROV_NAM_T','x_start','y_start','x_end','y_end','o_km_start','o_km_end'].forEach(k=>I[k]=h.indexOf(k));
@@ -224,11 +227,13 @@ function fromCSV(s){const nm=x=>(x||'').trim(),AGG={},dt={},rg={};let I=null,cnt
   const g=k=>I[k]<0?'':nm(r[I[k]]),gp=gi(g('csv_type')),z=g('division_n');if(gp<0||!/^สทล\.\s*\d/.test(z))return;
   const d=g('district_n'),st=g('status'),pv=g('PROV_NAM_T').replace(/^จ\./,''),k=g('route')+'\t'+pv;cnt++;rg[d]=z;
   const a=AGG[d]||(AGG[d]={}),o=a[k]||(a[k]=[0,1,2,3,4,5].map(()=>[0,0,0])),x=o[gp];x[0]++;if(st===OK)x[1]++;else if(st===NO)x[2]++;
+  /* แยกตามหน่วยงาน (คอลัมน์ Target_Agc) : AGB[แขวง][ทางหลวง\tจังหวัด][หน่วยงาน][กลุ่มป่า] = [ช่วงซ้อนทับ, ยื่น, ตกหล่น] */
+  const ag=g('Target_Agc')||'(ไม่ระบุหน่วยงาน)',b0=AGB[d]||(AGB[d]={}),b1=b0[k]||(b0[k]={}),b2=b1[ag]||(b1[ag]=[0,1,2,3,4,5].map(()=>[0,0,0])),y=b2[gp];y[0]++;if(st===OK)y[1]++;else if(st===NO)y[2]++;
   (dt[d]=dt[d]||[]).push({r:g('route'),rn:g('route_name'),pv,g:gp,a:g('csv_name'),xs:g('x_start'),ys:g('y_start'),xe:g('x_end'),ye:g('y_end'),ag:g('Target_Agc'),y:g('type'),st,s:g('km_start'),os:g('o_km_start'),oe:g('o_km_end')})});
  const V={};for(const d in AGG){const v=T.map(()=>[0,0,0]);let any=0;
   for(const k in AGG[d])AGG[d][k].forEach((x,g)=>{if(g>4||x[1]+x[2]===0)return;v[g][x[2]===0?0:x[1]===0?1:2]++;any=1});if(any)V[d]=v}
  const nd=Object.keys(V).map(d=>({r:rg[d],d,v:V[d]})).sort((a,b)=>a.r.localeCompare(b.r)||a.d.localeCompare(b.d,'th'));
- if(!nd.length)throw new Error('empty');D=nd;AG=AGG;DET=dt;S.r=S.t='';init();return cnt}
+ if(!nd.length)throw new Error('empty');D=nd;AG=AGG;AGA=AGB;DET=dt;S.r=S.t='';init();return cnt}
 
 /* ===== หน้าต่างรายแขวง: สรุปตามแบบฟอร์ม + รายละเอียดรายพื้นที่ ===== */
 function openDet(d,t,s){X={d,t:t===undefined?'':t,s:s||'',v:'f'};drawDet();$('md').classList.add('on')}
@@ -238,23 +243,48 @@ function drawDet(){const d=X.d,reg=(D.find(r=>r.d===d)||{}).r||'';
  $('mb').className='mb form';
  $('mb').innerHTML=`<button class="x">×</button><h3>${d}</h3><div class="sub">${reg}</div><div class="tabs"><button class="${X.v==='f'?'on':''}" onclick="setV('f')">สรุปตามแบบฟอร์ม</button><button class="${X.v==='d'?'on':''}" onclick="setV('d')">รายละเอียดรายพื้นที่</button><button class="xb" id="xb" onclick="exportX()">⬇ Export Excel</button></div>${X.v==='f'?formT(d):listT(d)}`}
 /* โมเดลข้อมูลตารางตามแบบฟอร์ม (ใช้ร่วมกันทั้งหน้าจอและ Excel) */
-function formModel(d){const a=AG[d]||{},DG=[3,4,0,1,2,5];
+const GO=[3,4,0,1,2,5],NOAG='(ไม่ระบุหน่วยงาน)';
+const agRank=a=>a===NOAG?9:/^สจป/.test(a)?0:/^สบอ/.test(a)?1:/^กรมป่าไม้/.test(a)?2:3;
+const agCmp=(p,q)=>{const rp=agRank(p),rq=agRank(q);if(rp!==rq)return rp-rq;const np=+(p.match(/\d+/)||[0])[0],nq=+(q.match(/\d+/)||[0])[0];if(np!==nq)return np-nq;const bp=/สาขา/.test(p)?1:0,bq=/สาขา/.test(q)?1:0;return bp-bq||p.localeCompare(q,'th')};
+const NOTE='1 คำขอ = 1 ทางหลวง × 1 จังหวัด × 1 ประเภทป่า · คอลัมน์ฝั่งขวาแยกตามหน่วยงานที่ยื่น (Target_Agc) และประเภทป่า · "ยื่น" = พื้นที่ซ้อนทับที่สถานะ "คำขอครบถ้วน" · "ช่วงที่ตกหล่น" = พื้นที่ซ้อนทับที่ "ยังไม่ยื่นคำขอ" · คำขอครบถ้วน = ยื่นครบทุกช่วง · ยังไม่ยื่น = ยังไม่ยื่นเลยสักช่วง · แก้ไขคำขอ = ยื่นแล้วบางช่วง (ช่วงพื้นที่ซ้อนทับไม่ครบ) · พื้นที่กรมอุทยานฯ (อุทยานแห่งชาติ เขตรักษาพันธุ์สัตว์ป่า เขตห้ามล่าสัตว์ป่า วนอุทยาน) นับเฉพาะพื้นที่ซ้อนทับ ไม่นับเป็นคำขอ · ไม่รวมเขตปฏิรูปที่ดิน (ส.ป.ก.)';
+/* โมเดลข้อมูลตารางตามแบบฟอร์ม (ใช้ร่วมกันทั้งหน้าจอและ Excel) : 1 แถว = ทางหลวง × จังหวัด, คอลัมน์ขวา = หน่วยงาน × ประเภทป่า */
+function formModel(d){const a=AG[d]||{},b=AGA[d]||{};
  const ks=Object.keys(a).sort((p,q)=>{const x=p.split('\t'),y=q.split('\t');return (+x[0]||0)-(+y[0]||0)||x[0].localeCompare(y[0])||x[1].localeCompare(y[1],'th')});
  if(!ks.length)return null;
- const RT=[];ks.forEach(k=>{const r=k.split('\t')[0],l=RT[RT.length-1];if(l&&l.r===r)l.k.push(k);else RT.push({r,k:[k]})});
- const TL=[0,0,0,0],TR=DG.map(()=>[0,0,0]),rows=[];
- RT.forEach(R=>{const q=[0,0,0,0];
-  R.k.forEach(k=>a[k].forEach((x,g)=>{if(g<5&&x[1]+x[2]>0){q[0]++;q[x[2]===0?1:x[1]===0?2:3]++}}));q.forEach((y,j)=>TL[j]+=y);
-  R.k.forEach((k,i)=>{const c=DG.map((g,j)=>{const x=a[k][g];TR[j][0]+=x[0];TR[j][1]+=x[1];TR[j][2]+=x[2];
-    let cl=['fz','fz','fz'];if(x[0]){if(g===5)cl=['fn','fz','fz'];else if(x[1]+x[2]>0){const y=x[2]===0?'fa':x[1]===0?'fb':'fp';cl=[y,y,y]}}
-    return{v:[x[0],x[1],x[2]],cl}});
-   rows.push({r:R.r,first:i===0,span:R.k.length,q,pv:k.split('\t')[1],c})})});
- return{DG,rows,TL,TR}}
-function formT(d){const M=formModel(d);if(!M)return '<p>ไม่มีข้อมูล</p>';const{DG,rows,TL,TR}=M,v=x=>x?x:'-';let h='';
- rows.forEach(R=>{h+=`<tr class="${R.first?'rs':''}">`+(R.first?`<td rowspan="${R.span}">${R.r}</td><td rowspan="${R.span}">${v(R.q[0])}</td><td rowspan="${R.span}" class="${R.q[1]?'fa':''}">${v(R.q[1])}</td><td rowspan="${R.span}" class="${R.q[2]?'fb':''}">${v(R.q[2])}</td><td rowspan="${R.span}" class="${R.q[3]?'fp':''}">${v(R.q[3])}</td>`:'')+`<td class="gp"></td><td class="pv">${R.pv}</td>`+R.c.map(c=>c.v.map((x,i)=>`<td class="${c.cl[i]}${i===0?' g':''}">${v(x)}</td>`).join('')).join('')+'</tr>'});
- h+=`<tr class="tt"><td>รวม</td><td>${v(TL[0])}</td><td>${v(TL[1])}</td><td>${v(TL[2])}</td><td>${v(TL[3])}</td><td class="gp"></td><td></td>`+TR.map(x=>`<td class="g">${v(x[0])}</td><td>${v(x[1])}</td><td>${v(x[2])}</td>`).join('')+'</tr>';
- const hd=`<thead><tr><th rowspan="3">หมายเลข<br>ทางหลวง</th><th rowspan="3">จำนวนคำขอ<br>ทั้งหมดที่ต้องยื่น<br><small>(1 คำขอต่อ 1 ประเภทป่า/จังหวัด)</small></th><th colspan="3">สถานะการยื่นคำขอตามประเภทป่า/จำนวนคำขอ</th><th rowspan="3" class="gp"></th><th rowspan="3">จังหวัด</th><th colspan="18" class="g">จำนวนช่วงของพื้นที่ซ้อนทับจำแนกตามประเภทป่า (1 ประเภทป่า ต่อ 1 คำขอ)</th></tr><tr><th rowspan="2">คำขอครบถ้วน<br>(จำนวนคำขอ)</th><th colspan="2">คำขอไม่สมบูรณ์</th>${DG.map(g=>`<th colspan="3" class="g">${GN[g]}</th>`).join('')}</tr><tr><th>ยังไม่ยื่น<br>คำขอ</th><th>แก้ไขคำขอที่ยื่นแล้ว<br><small>(ช่วงพื้นที่ซ้อนทับไม่ครบ)</small></th>${DG.map(g=>`<th class="g">พื้นที่<br>ซ้อนทับ</th><th>ยื่น</th><th>${g===3?'ช่วงที่<br>ตกหล่น':'ไม่ได้<br>ยื่น'}</th>`).join('')}</tr></thead>`;
- return `<div style="overflow:auto"><table class="ft"><colgroup><col style="width:70px"><col style="width:100px"><col style="width:80px"><col style="width:80px"><col style="width:110px"><col style="width:8px"><col style="width:100px">${DG.map(()=>'<col style="width:44px"><col style="width:44px"><col style="width:44px">').join('')}</colgroup>${hd}<tbody>${h}</tbody></table></div><p class="note">1 คำขอ = 1 ทางหลวง × 1 จังหวัด × 1 ประเภทป่า · "ยื่น" = พื้นที่ซ้อนทับที่สถานะ "คำขอครบถ้วน" · "ไม่ได้ยื่น / ช่วงที่ตกหล่น" = "ยังไม่ยื่นคำขอ" · คำขอครบถ้วน = ยื่นครบทุกพื้นที่ · แก้ไขคำขอ = ยื่นแล้วบางส่วน · พื้นที่กรมอุทยานฯ (อุทยานแห่งชาติ เขตรักษาพันธุ์สัตว์ป่า เขตห้ามล่าสัตว์ป่า วนอุทยาน) สถานะเป็น "-" จึงนับเฉพาะพื้นที่ซ้อนทับ ไม่นับเป็นคำขอ · ไม่รวมเขตปฏิรูปที่ดิน (ส.ป.ก.)</p>`}
+ const st={};ks.forEach(k=>{const m=b[k]||{};for(const ag in m)m[ag].forEach((x,g)=>{if(x[0]>0)(st[ag]=st[ag]||new Set()).add(g)})});
+ const ags=Object.keys(st).sort(agCmp).map(ag=>({ag,types:GO.filter(g=>st[ag].has(g))})),cols=[];
+ ags.forEach(A=>A.types.forEach(g=>cols.push({ag:A.ag,g})));
+ const cntR={};ks.forEach(k=>{const r=k.split('\t')[0];cntR[r]=(cntR[r]||0)+1});
+ const TL=[0,0,0,0],TR=cols.map(()=>[0,0,0]),TY=[0,1,2,3,4].map(()=>[0,0,0]),rows=[];let gap=0;
+ ks.forEach((k,i)=>{const[r,pv]=k.split('\t'),q=[0,0,0,0];
+  a[k].forEach((x,g)=>{if(g<5&&x[1]+x[2]>0){const s=x[2]===0?0:x[1]===0?1:2;q[0]++;q[s+1]++;TY[g][s]++;if(s===2)gap+=x[2]}});
+  q.forEach((y,j)=>TL[j]+=y);
+  const c=cols.map(({ag,g},j)=>{const x=((b[k]||{})[ag]||[])[g]||[0,0,0];TR[j][0]+=x[0];TR[j][1]+=x[1];TR[j][2]+=x[2];
+   let cl=['fz','fz','fz'];if(x[0]){if(g===5)cl=['fn','fz','fz'];else if(x[1]+x[2]>0){const y=x[2]===0?'fa':x[1]===0?'fb':'fp';cl=[y,y,y]}}
+   return{v:[x[0],x[1],x[2]],cl}});
+  rows.push({r,first:i===0||ks[i-1].split('\t')[0]!==r,span:cntR[r],q,pv,c})});
+ return{cols,ags,rows,TL,TR,TY,gap}}
+/* ข้อความสรุปสำหรับรายงานผู้บริหาร */
+function execT(d){const M=formModel(d);if(!M)return null;const[t,ok,no,pa]=M.TL,B=x=>`<b>${x}</b>`,p=t?Math.round(ok*100/t):0;
+ const h=(no+pa)?`${d}: ต้องยื่นคำขอเพิ่ม ${B(no+' คำขอ')} และต้องแก้ไขคำขอที่ยื่นแล้ว ${B(pa+' คำขอ')} (รวมต้องดำเนินการอีก ${B((no+pa)+' คำขอ')})`:`${d}: ยื่นคำขอครบถ้วนทุกคำขอแล้ว ไม่ต้องยื่นเพิ่มหรือแก้ไข`;
+ const items=[`คำขอที่ต้องยื่นทั้งหมด ${B(t+' คำขอ')} — ยื่นครบถ้วนแล้ว ${B(ok+' คำขอ')} (${p}%)`];
+ if(no)items.push(`ยังไม่ยื่นคำขอ ${B(no+' คำขอ')} — ต้องจัดทำและยื่นเพิ่ม`);
+ if(pa)items.push(`ยื่นแล้วแต่ไม่ครบ ${B(pa+' คำขอ')} — ต้องแก้ไขโดยยื่นเพิ่มช่วงพื้นที่ซ้อนทับที่ตกหล่นรวม ${B(M.gap+' ช่วง')}`);
+ const ty=M.TY.map((x,g)=>x[1]+x[2]?`${GN[g]} (ยื่นเพิ่ม ${x[1]} · แก้ไข ${x[2]})`:'').filter(Boolean);
+ if(ty.length)items.push('แยกตามประเภทป่า: '+ty.join(' · '));
+ return{h,items}}
+function formT(d){const M=formModel(d);if(!M)return '<p>ไม่มีข้อมูล</p>';const{cols,ags,rows,TL,TR}=M,v=x=>x?x:'-',NC=cols.length;
+ const as=new Set(),gs=new Set();let ci=0;ags.forEach(A=>{as.add(ci);A.types.forEach(()=>{gs.add(ci);ci++})});
+ const cg=i=>as.has(i)?' ga':gs.has(i)?' g':'';let h='';
+ rows.forEach(R=>{h+=`<tr class="${R.first?'rs':''}">`+(R.first?`<td rowspan="${R.span}">${R.r}</td>`:'')+`<td class="pv">${R.pv}</td><td>${v(R.q[0])}</td><td class="${R.q[1]?'fa':''}">${v(R.q[1])}</td><td class="${R.q[2]?'fb':''}">${v(R.q[2])}</td><td class="${R.q[3]?'fp':''}">${v(R.q[3])}</td><td class="gp"></td><td class="pv">${R.pv}</td>`+R.c.map((c,j)=>c.v.map((x,i)=>`<td class="${c.cl[i]}${i===0?cg(j):''}">${v(x)}</td>`).join('')).join('')+'</tr>'});
+ h+=`<tr class="tt"><td>รวม</td><td></td><td>${v(TL[0])}</td><td>${v(TL[1])}</td><td>${v(TL[2])}</td><td>${v(TL[3])}</td><td class="gp"></td><td></td>`+TR.map((x,j)=>`<td class="${cg(j).trim()}">${v(x[0])}</td><td>${v(x[1])}</td><td>${v(x[2])}</td>`).join('')+'</tr>';
+ const hd=`<thead><tr><th rowspan="4">หมายเลข<br>ทางหลวง</th><th rowspan="4">จังหวัด</th><th rowspan="4">จำนวนคำขอ<br>ทั้งหมดที่ต้องยื่น<br><small>(1 คำขอต่อ 1 ประเภทป่า/จังหวัด)</small></th><th colspan="3">สถานะการยื่นคำขอตามประเภทป่า/จำนวนคำขอ</th><th rowspan="4" class="gp"></th><th rowspan="4">จังหวัด</th><th colspan="${NC*3}" class="ga">จำนวนช่วงของพื้นที่ซ้อนทับ จำแนกตามหน่วยงานที่ยื่นและประเภทป่า (1 ประเภทป่า ต่อ 1 คำขอ)</th></tr>`
+  +`<tr><th rowspan="3">คำขอครบถ้วน<br>(จำนวนคำขอ)</th><th colspan="2">คำขอไม่สมบูรณ์</th>${ags.map(A=>`<th colspan="${A.types.length*3}" class="ga">${A.ag}</th>`).join('')}</tr>`
+  +`<tr><th rowspan="2">ยังไม่ยื่น<br>คำขอ</th><th rowspan="2">แก้ไขคำขอที่ยื่นแล้ว<br><small>(ช่วงพื้นที่ซ้อนทับไม่ครบ)</small></th>${ags.map(A=>A.types.map((g,i)=>`<th colspan="3" class="${i?'g':'ga'}">${GN[g]}</th>`).join('')).join('')}</tr>`
+  +`<tr>${cols.map((c,i)=>`<th class="${cg(i).trim()}">พื้นที่<br>ซ้อนทับ</th><th>ยื่น</th><th>ช่วงที่<br>ตกหล่น</th>`).join('')}</tr></thead>`;
+ const W=64+100+96+84+80+120+8+100+NC*3*46,E=execT(d);
+ const ex=E?`<div class="exe"><h4>สรุปเพื่อรายงานผู้บริหาร</h4><p>${E.h}</p><ul>${E.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+ return `<div style="overflow:auto"><table class="ft" style="width:${W}px"><colgroup><col style="width:64px"><col style="width:100px"><col style="width:96px"><col style="width:84px"><col style="width:80px"><col style="width:120px"><col style="width:8px"><col style="width:100px">${cols.map(()=>'<col style="width:46px"><col style="width:46px"><col style="width:46px">').join('')}</colgroup>${hd}<tbody>${h}</tbody></table></div>${ex}<p class="note">${NOTE}</p>`}
 function listRows(d){const all=DET[d]||[];
  return all.filter(x=>(X.t===''||x.g==X.t)&&(!X.s||x.st===X.s)).sort((a,b)=>(+a.r||0)-(+b.r||0)||a.pv.localeCompare(b.pv,'th')||a.g-b.g||(+a.os||+a.s||0)-(+b.os||+b.s||0))}
 function listT(d){const all=DET[d]||[],z='<span class="z">-</span>',f0=v=>v===''?'':Math.round(+v),cl={[OK]:'a',[NO]:'b'};
@@ -276,37 +306,43 @@ const FILL={fa:'FFC4F1DF',fb:'FFFFD7DF',fp:'FFFFE9B6',fz:'FFF2F2F5',fn:'FFEEECFD
 const fl=k=>({type:'pattern',pattern:'solid',fgColor:{argb:FILL[k]}});
 function xForm(wb,d,reg){const M=formModel(d),ws=wb.addWorksheet('สรุปตามแบบฟอร์ม');
  if(!M){ws.getCell('A1').value='ไม่มีข้อมูล';return}
- const{DG,rows,TL,TR}=M,NC=25,H0=2,DR0=5,TRW=DR0+rows.length,NF='0;-0;"-"';
+ const{cols,ags,rows,TL,TR}=M,NC=8+cols.length*3,H0=2,DR0=6,TRW=DR0+rows.length,NF='0;-0;"-"';
  const C=(r,c)=>ws.getCell(r,c),set=(r,c,v,o={})=>{const x=C(r,c);x.value=v;x.alignment={horizontal:'center',vertical:'middle',wrapText:true};x.font={name:'Sarabun',size:10,bold:!!o.b};if(o.f)x.fill=fl(o.f);if(o.nf)x.numFmt=o.nf;return x};
- const mg=(r1,c1,r2,c2)=>ws.mergeCells(r1,c1,r2,c2);
- ws.getColumn(1).width=11;ws.getColumn(2).width=16;ws.getColumn(3).width=13;ws.getColumn(4).width=11;ws.getColumn(5).width=17;ws.getColumn(6).width=1.5;ws.getColumn(7).width=20;for(let c=8;c<=NC;c++)ws.getColumn(c).width=9;
- set(1,1,`${d} · ${reg} — สรุปตามแบบฟอร์ม`,{b:1}).alignment={horizontal:'left',vertical:'middle'};ws.getCell(1,1).font={name:'Sarabun',size:13,bold:true};mg(1,1,1,NC);ws.getRow(1).height=24;
- /* หัวตาราง */
- set(2,1,'หมายเลข\nทางหลวง',{b:1,f:'hd'});set(2,2,'จำนวนคำขอทั้งหมดที่ต้องยื่น\n(1 คำขอต่อ 1 ประเภทป่า/จังหวัด)',{b:1,f:'hd'});set(2,3,'สถานะการยื่นคำขอตามประเภทป่า/จำนวนคำขอ',{b:1,f:'hd'});
- set(2,6,'',{f:'gp'});set(2,7,'จังหวัด',{b:1,f:'hd'});set(2,8,'จำนวนช่วงของพื้นที่ซ้อนทับจำแนกตามประเภทป่า (1 ประเภทป่า ต่อ 1 คำขอ)',{b:1,f:'hd'});
- set(3,3,'คำขอครบถ้วน\n(จำนวนคำขอ)',{b:1,f:'hd'});set(3,4,'คำขอไม่สมบูรณ์',{b:1,f:'hd'});
- set(4,4,'ยังไม่ยื่นคำขอ',{b:1,f:'hd'});set(4,5,'แก้ไขคำขอที่ยื่นแล้ว\n(ช่วงพื้นที่ซ้อนทับไม่ครบ)',{b:1,f:'hd'});
- DG.forEach((g,j)=>{const c=8+j*3;set(3,c,GN[g],{b:1,f:'hd'});set(4,c,'พื้นที่\nซ้อนทับ',{b:1,f:'hd'});set(4,c+1,'ยื่น',{b:1,f:'hd'});set(4,c+2,g===3?'ช่วงที่\nตกหล่น':'ไม่ได้\nยื่น',{b:1,f:'hd'});mg(3,c,3,c+2)});
- ws.getRow(2).height=34;ws.getRow(3).height=34;ws.getRow(4).height=34;
+ const mg=(r1,c1,r2,c2)=>ws.mergeCells(r1,c1,r2,c2),left=x=>{x.alignment={horizontal:'left',vertical:'middle'}};
+ [11,18,16,13,11,17,1.5,18].forEach((w,i)=>ws.getColumn(i+1).width=w);for(let c=9;c<=NC;c++)ws.getColumn(c).width=9;
+ set(1,1,`${d} · ${reg} — สรุปตามแบบฟอร์ม`);left(C(1,1));C(1,1).font={name:'Sarabun',size:13,bold:true};mg(1,1,1,NC);ws.getRow(1).height=24;
+ /* หัวตาราง 4 แถว (แถว 2-5) */
+ set(2,1,'หมายเลข\nทางหลวง',{b:1,f:'hd'});set(2,2,'จังหวัด',{b:1,f:'hd'});set(2,3,'จำนวนคำขอ\nทั้งหมดที่ต้องยื่น\n(1 คำขอต่อ 1 ประเภทป่า/จังหวัด)',{b:1,f:'hd'});
+ set(2,4,'สถานะการยื่นคำขอตามประเภทป่า/จำนวนคำขอ',{b:1,f:'hd'});mg(2,4,2,6);set(2,7,'',{f:'gp'});set(2,8,'จังหวัด',{b:1,f:'hd'});
+ [1,2,3,7,8].forEach(c=>mg(2,c,5,c));
+ set(2,9,'จำนวนช่วงของพื้นที่ซ้อนทับ จำแนกตามหน่วยงานที่ยื่นและประเภทป่า (1 ประเภทป่า ต่อ 1 คำขอ)',{b:1,f:'hd'});mg(2,9,2,NC);
+ set(3,4,'คำขอครบถ้วน\n(จำนวนคำขอ)',{b:1,f:'hd'});mg(3,4,5,4);set(3,5,'คำขอไม่สมบูรณ์',{b:1,f:'hd'});mg(3,5,3,6);
+ set(4,5,'ยังไม่ยื่น\nคำขอ',{b:1,f:'hd'});mg(4,5,5,5);set(4,6,'แก้ไขคำขอที่ยื่นแล้ว\n(ช่วงพื้นที่ซ้อนทับไม่ครบ)',{b:1,f:'hd'});mg(4,6,5,6);
+ const agS=new Set(),tyS=new Set();let c0=9;
+ ags.forEach(A=>{agS.add(c0);set(3,c0,A.ag,{b:1,f:'hd'});mg(3,c0,3,c0+A.types.length*3-1);
+  A.types.forEach(g=>{tyS.add(c0);set(4,c0,GN[g],{b:1,f:'hd'});mg(4,c0,4,c0+2);['พื้นที่\nซ้อนทับ','ยื่น','ช่วงที่\nตกหล่น'].forEach((t,i)=>set(5,c0+i,t,{b:1,f:'hd'}));c0+=3})});
+ ws.getRow(2).height=30;ws.getRow(3).height=30;ws.getRow(4).height=44;ws.getRow(5).height=32;
  /* ข้อมูล */
  const rs=new Set();
  rows.forEach((R,i)=>{const r=DR0+i;ws.getRow(r).height=18;
-  if(R.first){rs.add(r);const e=r+R.span-1;
-   set(r,1,+R.r||R.r,{b:1});set(r,2,R.q[0],{nf:NF});set(r,3,R.q[1],{nf:NF,f:R.q[1]?'fa':null});set(r,4,R.q[2],{nf:NF,f:R.q[2]?'fb':null});set(r,5,R.q[3],{nf:NF,f:R.q[3]?'fp':null});
-   if(R.span>1)for(let c=1;c<=5;c++)mg(r,c,e,c)}
-  set(r,6,'',{f:'gp'});set(r,7,R.pv).alignment={horizontal:'left',vertical:'middle'};
-  R.c.forEach((g,j)=>g.v.forEach((x,k)=>set(r,8+j*3+k,x,{nf:NF,f:g.cl[k]})))});
- /* แถวรวม */
- ws.getRow(TRW).height=20;set(TRW,1,'รวม',{b:1});[TL[0],TL[1],TL[2],TL[3]].forEach((x,i)=>set(TRW,2+i,x,{b:1,nf:NF}));set(TRW,6,'',{f:'gp'});set(TRW,7,'');
- TR.forEach((g,j)=>g.forEach((x,k)=>set(TRW,8+j*3+k,x,{b:1,nf:NF})));
- /* เส้นขอบหลังรวมเซลล์ */
+  if(R.first){rs.add(r);set(r,1,+R.r||R.r,{b:1});if(R.span>1)mg(r,1,r+R.span-1,1)}
+  left(set(r,2,R.pv));set(r,3,R.q[0],{nf:NF});set(r,4,R.q[1],{nf:NF,f:R.q[1]?'fa':null});set(r,5,R.q[2],{nf:NF,f:R.q[2]?'fb':null});set(r,6,R.q[3],{nf:NF,f:R.q[3]?'fp':null});
+  set(r,7,'',{f:'gp'});left(set(r,8,R.pv));
+  R.c.forEach((g,j)=>g.v.forEach((x,k)=>set(r,9+j*3+k,x,{nf:NF,f:g.cl[k]})))});
+ ws.getRow(TRW).height=20;set(TRW,1,'รวม',{b:1});set(TRW,2,'');[TL[0],TL[1],TL[2],TL[3]].forEach((x,i)=>set(TRW,3+i,x,{b:1,nf:NF}));set(TRW,7,'',{f:'gp'});set(TRW,8,'');
+ TR.forEach((g,j)=>g.forEach((x,k)=>set(TRW,9+j*3+k,x,{b:1,nf:NF})));
+ /* เส้นขอบ 4 ระดับ หลังรวมเซลล์ */
  const topS=r=>r===H0?['thick','k']:r===DR0?['medium','k']:r===TRW?['medium','k']:r<DR0?['thin','t']:rs.has(r)?['thin','t']:['hair','h'];
  const botS=r=>r===TRW?['thick','k']:topS(r+1);
- const lefS=c=>c===1?['thick','k']:(c===6||c===7||(c>=8&&(c-8)%3===0))?['thin','t']:['hair','h'];
+ const lefS=c=>c===1?['thick','k']:(c===9||agS.has(c))?['medium','k']:(c===4||c===7||c===8||tyS.has(c))?['thin','t']:['hair','h'];
  const rigS=c=>c===NC?['thick','k']:lefS(c+1);
  for(let r=H0;r<=TRW;r++)for(let c=1;c<=NC;c++)C(r,c).border={top:bst(topS(r)),left:bst(lefS(c)),bottom:bst(botS(r)),right:bst(rigS(c))};
- ws.views=[{state:'frozen',xSplit:7,ySplit:4}];
- const nr=TRW+2;ws.getCell(nr,1).value='หมายเหตุ: 1 คำขอ = 1 ทางหลวง × 1 จังหวัด × 1 ประเภทป่า · "ยื่น" = พื้นที่ซ้อนทับที่สถานะ "คำขอครบถ้วน" · "ไม่ได้ยื่น / ช่วงที่ตกหล่น" = "ยังไม่ยื่นคำขอ" · พื้นที่กรมอุทยานฯ นับเฉพาะพื้นที่ซ้อนทับ ไม่นับเป็นคำขอ · ไม่รวมเขตปฏิรูปที่ดิน (ส.ป.ก.)';ws.getCell(nr,1).font={name:'Sarabun',size:9,italic:true,color:{argb:'FF7A7A99'}}}
+ ws.views=[{state:'frozen',xSplit:8,ySplit:5}];
+ /* ข้อความสรุปผู้บริหาร + หมายเหตุ */
+ const E=execT(d),strip=s=>s.replace(/<[^>]+>/g,''),mc=Math.min(NC,18);let nr=TRW+2;
+ const line=(t,o={})=>{const x=ws.getCell(nr,1);x.value=t;x.font={name:'Sarabun',size:o.size||10,bold:!!o.b,italic:!!o.i,color:o.c?{argb:o.c}:undefined};x.alignment={wrapText:true,vertical:'top',horizontal:'left'};ws.mergeCells(nr,1,nr,mc);ws.getRow(nr).height=o.h||(Math.ceil(t.length/(mc*9))*15+4);nr++};
+ if(E){line('สรุปเพื่อรายงานผู้บริหาร',{b:1,size:12,h:22});line(strip(E.h),{b:1,size:11,h:24});E.items.forEach(t=>line('• '+strip(t)));nr++}
+ line('หมายเหตุ: '+NOTE,{i:1,size:9,c:'FF7A7A99'})}
 function xList(wb,d,reg){const ws=wb.addWorksheet('รายละเอียดรายพื้นที่'),L=listRows(d),NC=14,H0=3,f0=v=>v===''?'':Math.round(+v);
  const W=[10,34,16,34,30,10,10,11,12,11,12,16,8,18];W.forEach((w,i)=>ws.getColumn(i+1).width=w);
  ws.getCell(1,1).value=`${d} · ${reg} — รายละเอียดรายพื้นที่`;ws.getCell(1,1).font={name:'Sarabun',size:13,bold:true};ws.mergeCells(1,1,1,NC);ws.getRow(1).height=24;

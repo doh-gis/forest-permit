@@ -396,7 +396,7 @@ function fromCSV(s){const nm=x=>(x||'').trim(),AGG={},AGB={},dt={},rg={},recs=[]
   if(gp<0)return;
   const pv=g('PROV_NAM_T').replace(/^จ\./,'');
   recs.push({gp,z,d:g('district_n'),pv,k:g('route')+'\t'+pv,ag:g('Target_Agc'),st:gp===5?NO:g('status'),
-   det:{r:g('route'),rn:g('route_name'),pv,g:gp,parkType:gp===5?g('csv_type'):'',a:g('csv_name'),xs:g('x_start'),ys:g('y_start'),xe:g('x_end'),ye:g('y_end'),ag:g('Target_Agc'),y:g('type'),s:g('km_start'),os:g('o_km_start'),oe:g('o_km_end'),ar:g('area'),sh:g('source_shp'),rp:g('report')}})});
+   det:{r:g('route'),rn:g('route_name'),pv,g:gp,parkType:gp===5?g('csv_type'):'',a:g('csv_name'),xs:g('x_start'),ys:g('y_start'),xe:g('x_end'),ye:g('y_end'),ag:g('Target_Agc'),y:g('type'),s:g('km_start'),os:g('o_km_start'),oe:g('o_km_end'),ar:g('area'),sh:g('source_shp'),rp:gp===5?'':g('report')}})});
  /* กฎ ป.84-1: ทางหลวง+จังหวัดเดียวกันที่ซ้อนทับทั้ง ป่าไม้ตามมาตรา 4(1) และ ป่าไม้ถาวร ต้องยื่น 2 คำขอ
     ถ้ายื่นจริงเพียง 1 คำขอ (มีหน่วยงานผู้ยื่นเพียงหน่วยงานเดียว) ให้ถือว่ายื่นเฉพาะมาตรา 4(1) → ป่าไม้ถาวรตีเป็นตกหล่น */
  const pr={};recs.forEach(o=>{if(o.gp===3||o.gp===4)(pr[o.k]=pr[o.k]||[]).push(o)});

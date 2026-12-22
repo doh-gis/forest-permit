@@ -426,7 +426,8 @@ const fmtShp=s=>{if(!s)return '';const p=s.trim().split('_');if(p.length<4)retur
  if(m=a.match(/^ป84(\d{2})$/))a='ป.84-'+(+m[1]);else if(m=a.match(/^ปส17(\d{2})$/))a='ป.ส.17/'+(+m[1]);else if(a==='ปส17')a='ป.ส.17';else if(m=a.match(/^ทช84(\d{2})$/))a='ทช.84/'+m[1];
  const z=p[1].replace(/^สทล0*(\d+)$/,'สทล.$1'),pv=p[2].replace(/^(\D+?)(\d*)$/,(_,l,d)=>l+'.'+d),nu=p.slice(3).map(x=>/^\d+$/.test(x)?String(+x):x).join('.');
  return [a,z,pv,nu].join('_')};
-const fmtAr=v=>v===''||v==null||isNaN(+v)?'':(+v).toLocaleString('th-TH',{maximumFractionDigits:2});
+const tiny=v=>+v>0&&+v<0.01;
+const fmtAr=v=>v===''||v==null||isNaN(+v)?'':tiny(v)?'&lt;0.01':(+v).toLocaleString('th-TH',{maximumFractionDigits:2});
 const agRank=a=>a===NOAG?9:/^สจป/.test(a)?0:/^สบอ/.test(a)?1:/^กรมป่าไม้/.test(a)?2:3;
 const agCmp=(p,q)=>{const rp=agRank(p),rq=agRank(q);if(rp!==rq)return rp-rq;const np=+(p.match(/\d+/)||[0])[0],nq=+(q.match(/\d+/)||[0])[0];if(np!==nq)return np-nq;const bp=/สาขา/.test(p)?1:0,bq=/สาขา/.test(q)?1:0;return bp-bq||p.localeCompare(q,'th')};
 const NOTE='1 คำขอ = 1 ทางหลวง × 1 จังหวัด × 1 ประเภทป่า · 1 แถว = 1 ทางหลวง (รวมทุกจังหวัด) · "ยื่น" = ช่วงซ้อนทับที่คำขอครบถ้วน · "ช่วงที่ตกหล่น" = ช่วงซ้อนทับที่ยังไม่ยื่น · แก้ไขคำขอ = ยื่นแล้วบางช่วง · ป่าไม้ตามมาตรา 4(1) + ป่าไม้ถาวร ในทางหลวง/จังหวัดเดียวกัน ต้องยื่น ป.84-1 2 คำขอ หากยื่นเพียง 1 คำขอ (หน่วยงานเดียว) ถือว่ายื่นเฉพาะมาตรา 4(1) ป่าไม้ถาวรตีเป็นตกหล่น · ไม่รวมเขตปฏิรูปที่ดิน (ส.ป.ก.)';
@@ -618,7 +619,7 @@ function xList(wb,d,reg){const ws=wb.addWorksheet('รายละเอีย�
  const ps=new Set();let pk='';
  L.forEach((x,i)=>{const r=H0+1+i,k=x.r+'|'+x.pv;if(i>0&&k!==pk)ps.add(r);pk=k;
   const vals=[+x.r||x.r,x.rn,x.pv,areaType(x),x.a,km(x.os),km(x.oe),fmtAr(x.ar)===''?'':+x.ar,f0(x.xs),f0(x.ys),f0(x.xe),f0(x.ye),x.ag,x.y,x.st,fmtShp(x.sh),x.rp];
-  vals.forEach((v,j)=>{const c=ws.getCell(r,j+1);c.value=v===''?null:v;c.font={name:'Sarabun',size:10};c.alignment={vertical:'middle',wrapText:j===1||j===3||j===4,horizontal:(j>=5&&j<=11)||j===0||j===13||j===16?'center':'left'};if(j>=8&&j<=11)c.numFmt='#,##0';if(j===7)c.numFmt='#,##0.00';
+  vals.forEach((v,j)=>{const c=ws.getCell(r,j+1);c.value=v===''?null:v;c.font={name:'Sarabun',size:10};c.alignment={vertical:'middle',wrapText:j===1||j===3||j===4,horizontal:(j>=5&&j<=11)||j===0||j===13||j===16?'center':'left'};if(j>=8&&j<=11)c.numFmt='#,##0';if(j===7)c.numFmt=tiny(x.ar)?'"<0.01"':'#,##0.00';
    if(j===14){c.fill=fl(x.st===OK?'fa':x.st===NO?'fb':'fz')}if(j===15&&x.st===NO)c.font={name:'Sarabun',size:10,color:{argb:'FFA8A8BC'}}})});
  const LR=H0+L.length;
  const topS=r=>r===H0?['medium','k']:r===H0+1?['medium','k']:ps.has(r)?['thin','t']:['hair','h'];

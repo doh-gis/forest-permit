@@ -128,9 +128,9 @@ h2{margin:0 0 8px;font-size:17.5px;font-weight:700;color:var(--tx);flex:none}h2 
 .dt{font-size:12.5px;table-layout:fixed;width:100%;min-width:1250px;border:2.5px solid var(--tx)!important}
 .dt th{border-bottom:2.5px solid var(--tx)!important;background:color-mix(in srgb,var(--ac) 12%,var(--card))}
 .dt td,.dt th{text-align:left!important;white-space:normal;overflow-wrap:anywhere;border-left:1px solid var(--bd)}
-.dt td{border-bottom:1px solid var(--ln)}.dt tr.pn td{border-top:2px solid var(--mu)}
+.dt td{border-bottom:1px solid var(--ln)}.dt tr.pn td{border-top:2px solid var(--mu)}.dt tbody tr:has(+tr.sm) td:nth-child(-n+2){border-bottom-color:transparent}
 .dt td small{color:var(--mu)}.dt td.dm{color:var(--mu);opacity:.5}
-.dt th:nth-child(1){width:8%}.dt th:nth-child(2){width:16%}.dt th:nth-child(3){width:6%}.dt th:nth-child(4),.dt th:nth-child(5){width:6%}.dt th:nth-child(6),.dt th:nth-child(7){width:11%}.dt th:nth-child(8){width:12%}.dt th:nth-child(9){width:5%}.dt th:nth-child(10){width:8%}.dt th:nth-child(11){width:11%}
+.dt th:nth-child(1){width:8%}.dt th:nth-child(2){width:14%}.dt th:nth-child(3){width:6%}.dt th:nth-child(4),.dt th:nth-child(5){width:6%}.dt th:nth-child(6),.dt th:nth-child(7){width:10%}.dt th:nth-child(8){width:11%}.dt th:nth-child(9){width:5%}.dt th:nth-child(10){width:8%}.dt th:nth-child(11){width:11%}.dt th:nth-child(12){width:5%}
 .bd{padding:2px 9px;border-radius:10px;font-size:11.5px;color:#2b2b45}.bd.a{background:var(--ok)}.bd.b{background:var(--no)}.bd.z{background:var(--bd);color:var(--mu);opacity:1}
 
 header,main{position:relative;z-index:1}
@@ -388,7 +388,7 @@ const setSrc=x=>{$('src').textContent=x};
 function fromCSV(s){const nm=x=>(x||'').trim(),AGG={},AGB={},dt={},rg={},recs=[],districtRoutes=new Map();let I=null;
  if(s.charCodeAt(0)===0xFEFF)s=s.slice(1);
  parse(s,r=>{if(r.length<9)return;
-  if(!I){const h=r.map(nm);I={};['route','route_name','km_start','csv_type','csv_name','Target_Agc','type','status','district_n','division_n','PROV_NAM_T','x_start','y_start','x_end','y_end','o_km_start','o_km_end','area','source_shp'].forEach(k=>I[k]=h.indexOf(k));
+  if(!I){const h=r.map(nm);I={};['route','route_name','km_start','csv_type','csv_name','Target_Agc','type','status','district_n','division_n','PROV_NAM_T','x_start','y_start','x_end','y_end','o_km_start','o_km_end','area','source_shp','report'].forEach(k=>I[k]=h.indexOf(k));
    if(['route','csv_type','status','district_n','division_n','PROV_NAM_T'].some(k=>I[k]<0))throw new Error('format');return}
   const g=k=>I[k]<0?'':nm(r[I[k]]),gp=gi(g('csv_type')),z=g('division_n');if(!/^สทล\.\s*\d/.test(z))return;
   const district=g('district_n'),route=g('route');
@@ -396,7 +396,7 @@ function fromCSV(s){const nm=x=>(x||'').trim(),AGG={},AGB={},dt={},rg={},recs=[]
   if(gp<0)return;
   const pv=g('PROV_NAM_T').replace(/^จ\./,'');
   recs.push({gp,z,d:g('district_n'),pv,k:g('route')+'\t'+pv,ag:g('Target_Agc'),st:gp===5?NO:g('status'),
-   det:{r:g('route'),rn:g('route_name'),pv,g:gp,parkType:gp===5?g('csv_type'):'',a:g('csv_name'),xs:g('x_start'),ys:g('y_start'),xe:g('x_end'),ye:g('y_end'),ag:g('Target_Agc'),y:g('type'),s:g('km_start'),os:g('o_km_start'),oe:g('o_km_end'),ar:g('area'),sh:g('source_shp')}})});
+   det:{r:g('route'),rn:g('route_name'),pv,g:gp,parkType:gp===5?g('csv_type'):'',a:g('csv_name'),xs:g('x_start'),ys:g('y_start'),xe:g('x_end'),ye:g('y_end'),ag:g('Target_Agc'),y:g('type'),s:g('km_start'),os:g('o_km_start'),oe:g('o_km_end'),ar:g('area'),sh:g('source_shp'),rp:g('report')}})});
  /* กฎ ป.84-1: ทางหลวง+จังหวัดเดียวกันที่ซ้อนทับทั้ง ป่าไม้ตามมาตรา 4(1) และ ป่าไม้ถาวร ต้องยื่น 2 คำขอ
     ถ้ายื่นจริงเพียง 1 คำขอ (มีหน่วยงานผู้ยื่นเพียงหน่วยงานเดียว) ให้ถือว่ายื่นเฉพาะมาตรา 4(1) → ป่าไม้ถาวรตีเป็นตกหล่น */
  const pr={};recs.forEach(o=>{if(o.gp===3||o.gp===4)(pr[o.k]=pr[o.k]||[]).push(o)});
@@ -542,17 +542,18 @@ function formT(d){const M=formModel(d);if(!M)return '<p>ไม่มีข้อ
  const ex=`<div class="exe exw"><div class="exl"><h4>${htmlText(E.h)}</h4><ul>${E.items.map(x=>`<li>${htmlText(x)}</li>`).join('')}</ul>${E.sections.map(({heading,lines,note,office})=>`<section class="summary-agencies"><h4>${heading}</h4>${lines.map(y=>`<div>${htmlText(y)}</div>`).join('')}${note?`<div>${office}<em>${note}</em></div>`:''}</section>`).join('')}</div>${sumPanel(M)}</div>`;
  return `${ex}<div style="overflow:auto;margin-top:12px"><table class="ft" style="width:${W}px"><colgroup><col style="width:70px"><col style="width:96px"><col style="width:84px"><col style="width:80px"><col style="width:120px"><col style="width:8px">${cols.map(()=>'<col style="width:46px"><col style="width:46px"><col style="width:46px">').join('')}</colgroup>${hd}<tbody>${h}</tbody></table></div><p class="note">${NOTE}</p>`}
 function listRows(d){const all=DET[d]||[];
- return all.filter(x=>(X.t===''||x.g==X.t)&&(!X.s||x.st===X.s)).sort((a,b)=>(+a.r||0)-(+b.r||0)||a.pv.localeCompare(b.pv,'th')||a.g-b.g||(+a.os||+a.s||0)-(+b.os||+b.s||0))}
+ return all.filter(x=>(X.t===''||x.g==X.t)&&(!X.s||x.st===X.s)).sort((a,b)=>(+a.r||0)-(+b.r||0)||a.pv.localeCompare(b.pv,'th')||a.g-b.g||areaType(a).localeCompare(areaType(b),'th')||(+a.os||+a.s||0)-(+b.os||+b.s||0))}
 function listT(d){const all=DET[d]||[],z='<span class="z">-</span>',f0=v=>v===''?'':Math.round(+v),cl={[OK]:'a',[NO]:'b'};
  const L=listRows(d),base=all.filter(x=>X.t===''||x.g==X.t),SS=[...new Set(all.map(x=>x.st))].sort((p,q)=>(p===NO?0:p===OK?1:2)-(q===NO?0:q===OK?1:2)),HS={};
  base.forEach(x=>{const k=x.r+'|'+x.rn,o=HS[k]||(HS[k]={n:0,a:0,b:0,p:0});o.n++;if(x.st===OK)o.a++;else if(x.st===NO)o.b++;else o.p++});
- let h='',cur='',pv0='',sm='';
+ let h='',cur='',pv0='',rq0='',an0='',sm='';
  try{const M=formModel(d);if(M&&M.TL[0]){const[t,ok,no,pa]=M.TL;sm=`<div class="sbar"><span>ต้องยื่น <b>${t}</b> คำขอ</span><span>ยื่นแล้ว <b>${ok}</b></span><span>ต้องยื่นเพิ่ม <b>${no+pa}</b></span>${road(ok,no,pa)}<b>${Math.round(ok*100/t)}%</b></div>`}}catch(_){}
  const dot=s=>s===OK?'var(--ok)':s===NO?'var(--no)':'var(--pt)',lab=s=>s===OK?'ครบถ้วน':s===NO?'ยังไม่ยื่น':s;
  const chips=`<button class="sch${X.s===''?' on':''}" onclick="setS('')">ทั้งหมด <b>${base.length}</b></button>`+SS.map(s=>`<button class="sch${X.s===s?' on':''}" onclick="setS('${s}')"><i style="background:${dot(s)}"></i>${lab(s)} <b>${base.filter(x=>x.st===s).length}</b></button>`).join('');
- L.forEach(x=>{const rk=x.r+'|'+x.rn;if(rk!==cur){if(cur)h+='</tbody></table>';cur=rk;pv0='';const o=HS[rk]||{n:0,a:0,b:0,p:0};h+=`<h4 class="hh4"><span>ทางหลวงหมายเลข ${x.r} <small>${x.rn}</small></span><span class="bd z">${o.n} พื้นที่</span>${o.a?`<span class="bd a">ยื่นแล้ว ${o.a}</span>`:''}${o.b?`<span class="bd b">ยังไม่ยื่น ${o.b}</span>`:''}${o.p?`<span class="bd p">แก้ไข ${o.p}</span>`:''}<span class="mini"><i style="width:${o.a*100/(o.n||1)}%;background:var(--ok)"></i><i style="width:${o.b*100/(o.n||1)}%;background:var(--no)"></i><i style="width:${o.p*100/(o.n||1)}%;background:var(--pt)"></i></span></h4><table class="dt"><thead><tr><th>จังหวัด</th><th>ประเภทป่า / พื้นที่</th><th>พื้นที่ (ไร่)</th><th>กม.เข้าป่า</th><th>กม.ออกป่า</th><th>พิกัดเริ่ม (E, N)</th><th>พิกัดสิ้นสุด (E, N)</th><th>ยื่นหน่วยงาน</th><th>แบบ</th><th>สถานะ</th><th>คำขออนุญาต</th></tr></thead><tbody>`}
+ L.forEach(x=>{const rk=x.r+'|'+x.rn;if(rk!==cur){if(cur)h+='</tbody></table>';cur=rk;pv0='';rq0='';const o=HS[rk]||{n:0,a:0,b:0,p:0};h+=`<h4 class="hh4"><span>ทางหลวงหมายเลข ${x.r} <small>${x.rn}</small></span><span class="bd z">${o.n} พื้นที่</span>${o.a?`<span class="bd a">ยื่นแล้ว ${o.a}</span>`:''}${o.b?`<span class="bd b">ยังไม่ยื่น ${o.b}</span>`:''}${o.p?`<span class="bd p">แก้ไข ${o.p}</span>`:''}<span class="mini"><i style="width:${o.a*100/(o.n||1)}%;background:var(--ok)"></i><i style="width:${o.b*100/(o.n||1)}%;background:var(--no)"></i><i style="width:${o.p*100/(o.n||1)}%;background:var(--pt)"></i></span></h4><table class="dt"><thead><tr><th>จังหวัด</th><th>ประเภทป่า / พื้นที่</th><th>กม.เข้าป่า</th><th>กม.ออกป่า</th><th>พื้นที่ (ไร่)</th><th>พิกัดเริ่ม (E, N)</th><th>พิกัดสิ้นสุด (E, N)</th><th>ยื่นหน่วยงาน</th><th>แบบ</th><th>สถานะ</th><th>คำขออนุญาต</th><th>รายงาน</th></tr></thead><tbody>`}
   const nw=pv0&&pv0!==x.pv;pv0=x.pv;
-  h+=`<tr class="${nw?'pn':''}"><td>${x.pv}</td><td>${areaType(x)}<small> ${x.a}</small></td><td>${fmtAr(x.ar)||z}</td><td>${kmb(x.os)}</td><td>${kmb(x.oe)}</td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${x.st||'-'}</span></td><td class="${x.st===NO?'dm':''}">${fmtShp(x.sh)||z}</td></tr>`});
+   const rq=x.pv+'|'+areaType(x),same=rq===rq0,anm=same&&x.a===an0?'':x.a;rq0=rq;an0=x.a;
+  h+=`<tr class="${nw?'pn':same?'sm':''}"><td>${same?'':x.pv}</td><td>${same?'':areaType(x)}<small> ${anm}</small></td><td>${kmb(x.os)}</td><td>${kmb(x.oe)}</td><td>${fmtAr(x.ar)||z}</td><td>${f0(x.xs)}, ${f0(x.ys)}</td><td>${f0(x.xe)}, ${f0(x.ye)}</td><td>${x.ag||z}</td><td>${x.y||z}</td><td><span class="bd ${cl[x.st]||'z'}">${x.st||'-'}</span></td><td class="${x.st===NO?'dm':''}">${fmtShp(x.sh)||z}</td><td>${x.rp||z}</td></tr>`});
  if(cur)h+='</tbody></table>';
  return `${sm}<div class="tb2"><div class="sc">${chips}</div><select id="dft" onchange="detF()"><option value="">ทุกประเภทป่า</option>${GN.map((t,i)=>`<option value="${i}"${String(X.t)===String(i)?' selected':''}>${t}</option>`).join('')}</select><span class="sub" style="margin:0">${L.length} รายการ · กม. = กม.+เมตร (จาก o_km_start / o_km_end) · พิกัดเป็น UTM (เมตร)</span></div>${h||'<p>ไม่มีรายการ</p>'}`}
 
@@ -606,17 +607,17 @@ function xForm(wb,d,reg){const M=formModel(d),ws=wb.addWorksheet('สรุป�
  ws.views=[{state:'frozen',xSplit:6,ySplit:0}];
  nr=offset+TRW+2;
  line('หมายเหตุ: '+NOTE,{i:1,size:8,c:'FFA8A8BC',h:Math.ceil(NOTE.length/(mc*11))*12+4})}
-function xList(wb,d,reg){const ws=wb.addWorksheet('รายละเอียดรายพื้นที่'),L=listRows(d),NC=16,H0=3,f0=v=>v===''?'':Math.round(+v);
- const W=[10,34,16,34,30,12,10,10,11,12,11,12,16,8,18,30];W.forEach((w,i)=>ws.getColumn(i+1).width=w);
+function xList(wb,d,reg){const ws=wb.addWorksheet('รายละเอียดรายพื้นที่'),L=listRows(d),NC=17,H0=3,f0=v=>v===''?'':Math.round(+v);
+ const W=[10,34,16,34,30,10,10,12,11,12,11,12,16,8,18,30,10];W.forEach((w,i)=>ws.getColumn(i+1).width=w);
  ws.getCell(1,1).value=`${d} · ${reg} — รายละเอียดรายพื้นที่`;ws.getCell(1,1).font={name:'Sarabun',size:13,bold:true};ws.mergeCells(1,1,1,NC);ws.getRow(1).height=24;
  const flt=[X.t!==''?'ประเภทป่า: '+GN[X.t]:'',X.s?'สถานะ: '+X.s:''].filter(Boolean).join(' · ')||'ทุกประเภทป่า · ทุกสถานะ';
  ws.getCell(2,1).value=`${L.length} รายการ · ${flt} · กม. = กม.+เมตร (o_km_start / o_km_end) · พิกัด UTM (เมตร)`;ws.getCell(2,1).font={name:'Sarabun',size:9,italic:true,color:{argb:'FF7A7A99'}};ws.mergeCells(2,1,2,NC);
- const HD=['ทางหลวง','ชื่อทางหลวง','จังหวัด','ประเภทป่า','ชื่อพื้นที่','พื้นที่ (ไร่)','กม.เข้าป่า','กม.ออกป่า','E เริ่ม','N เริ่ม','E สิ้นสุด','N สิ้นสุด','ยื่นหน่วยงาน','แบบ','สถานะ','คำขออนุญาต'];
+ const HD=['ทางหลวง','ชื่อทางหลวง','จังหวัด','ประเภทป่า','ชื่อพื้นที่','กม.เข้าป่า','กม.ออกป่า','พื้นที่ (ไร่)','E เริ่ม','N เริ่ม','E สิ้นสุด','N สิ้นสุด','ยื่นหน่วยงาน','แบบ','สถานะ','คำขออนุญาต','รายงาน'];
  HD.forEach((t,i)=>{const x=ws.getCell(H0,i+1);x.value=t;x.font={name:'Sarabun',size:10,bold:true};x.fill=fl('hd');x.alignment={horizontal:'center',vertical:'middle',wrapText:true}});ws.getRow(H0).height=24;
  const ps=new Set();let pk='';
  L.forEach((x,i)=>{const r=H0+1+i,k=x.r+'|'+x.pv;if(i>0&&k!==pk)ps.add(r);pk=k;
-  const vals=[+x.r||x.r,x.rn,x.pv,areaType(x),x.a,fmtAr(x.ar)===''?'':+x.ar,km(x.os),km(x.oe),f0(x.xs),f0(x.ys),f0(x.xe),f0(x.ye),x.ag,x.y,x.st,fmtShp(x.sh)];
-  vals.forEach((v,j)=>{const c=ws.getCell(r,j+1);c.value=v===''?null:v;c.font={name:'Sarabun',size:10};c.alignment={vertical:'middle',wrapText:j===1||j===3||j===4,horizontal:(j>=5&&j<=11)||j===0||j===13?'center':'left'};if(j>=8&&j<=11)c.numFmt='#,##0';if(j===5)c.numFmt='#,##0.00';
+  const vals=[+x.r||x.r,x.rn,x.pv,areaType(x),x.a,km(x.os),km(x.oe),fmtAr(x.ar)===''?'':+x.ar,f0(x.xs),f0(x.ys),f0(x.xe),f0(x.ye),x.ag,x.y,x.st,fmtShp(x.sh),x.rp];
+  vals.forEach((v,j)=>{const c=ws.getCell(r,j+1);c.value=v===''?null:v;c.font={name:'Sarabun',size:10};c.alignment={vertical:'middle',wrapText:j===1||j===3||j===4,horizontal:(j>=5&&j<=11)||j===0||j===13||j===16?'center':'left'};if(j>=8&&j<=11)c.numFmt='#,##0';if(j===7)c.numFmt='#,##0.00';
    if(j===14){c.fill=fl(x.st===OK?'fa':x.st===NO?'fb':'fz')}if(j===15&&x.st===NO)c.font={name:'Sarabun',size:10,color:{argb:'FFA8A8BC'}}})});
  const LR=H0+L.length;
  const topS=r=>r===H0?['medium','k']:r===H0+1?['medium','k']:ps.has(r)?['thin','t']:['hair','h'];
